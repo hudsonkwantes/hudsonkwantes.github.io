@@ -1,42 +1,254 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <p>contemporary interactions with analog synthesizers</p>
-    <img src="images/material_signal.png">
-    <img src="images/sensory_cognitive.png">
-    <img src="images/finite_infinite.png">
-    <img src="images/phys_virt.png">
 
-    <img src="images/spoon1.png">
-    <img src="images/spoon2.png">
-    <img src="images/spoon_breadboard.png">
-    <img src="images/spoon_ff.png">
-    <img src="images/spoon3.png">
-    <p><a href="spoon3_interaction/index.html">try out spoon3 here</a></p> 
-    <img src="images/workshop_setup.png">
-    <img src="images/spoon_insight.png">
-    <img src="images/sensory_bal.png">
-    <img src="images/sen_comp.png">  
-    <img src="images/standardization.png">
-    <img src="images/contemp_core_proto.png">
-    <img src="images/proto1.png">
-    <img src="images/popstick_proto.png">
-    <img src="images/guts.png">
-    <img src="images/gate3.png"> 
-    <img src="images/lpf.png">
-    <img src="images/schematic_dev.png">
-    <img src="images/synth1_steel.png">
-    <img src="images/bed.png"> 
-    <img src="images/circles.png">
-    <img src="images/performance.png">
-    <img src="images/play.png">
-     <p><a href="https://www.youtube.com/watch?v=IZlP1dYNfaQ&list=RDIZlP1dYNfaQ&start_radio=1">watch the promo here</a></p>
+    <title>Contemporary Interactions — Hudson Kwantes</title>
+    <meta name="description" content="Contemporary interactions with analog synthesizers — research and instrument design by Hudson Kwantes.">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Hudson Kwantes">
+    <meta property="og:title" content="Contemporary Interactions with Analog Synthesizers — Hudson Kwantes">
+    <meta property="og:description" content="Research and instrument design by Hudson Kwantes.">
+    <meta property="og:url" content="https://hudsonkwantes.ca/thesis/">
+    <meta property="og:image" content="https://hudsonkwantes.ca/thesis/images/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <main class="container">
+
+        <!-- Header -->
+
+        <header class="site-header">
+            <a href="../index.html" class="site-name">
+                hudson kwantes
+            </a>
+
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="../index.html">work</a>
+                <a href="../profile/">profile</a>
+            </nav>
+        </header>
+
+
+        <!-- Project -->
+
+        <article class="project">
+
+            <header class="project-header">
+                <h1>
+                    contemporary interactions with analog synthesizers
+                </h1>
+                <p class="project-category">
+                    research / instrument design
+                </p>
+            </header>
+
+
+            <!-- Summary + Details -->
+
+            <section class="project-intro">
+                <p class="project-summary">
+                    [One short paragraph: the question or problem the thesis
+                    explores, what you made (the spoon prototypes, the workshop,
+                    the final instrument), and what you found.]
+                </p>
+
+                <dl class="project-details">
+                    <div>
+                        <dt>year</dt>
+                        <dd>2025</dd>
+                    </div>
+                    <div>
+                        <dt>type</dt>
+                        <dd>[e.g. undergraduate thesis, school / program]</dd>
+                    </div>
+                    <div>
+                        <dt>duration</dt>
+                        <dd>[e.g. 8 months]</dd>
+                    </div>
+                    <div>
+                        <dt>tools</dt>
+                        <dd>[e.g. analog circuits, p5.js, fabrication methods]</dd>
+                    </div>
+                    <div>
+                        <dt>advisor</dt>
+                        <dd>[name, or remove this row]</dd>
+                    </div>
+                </dl>
+            </section>
+
+
+            <!-- Demo: interactive synth -->
+
+            <section class="project-demo" aria-labelledby="synth-demo-title">
+                <h2 class="demo-tab" id="synth-demo-title">synth — interactive demo</h2>
+
+                <div class="demo-panel">
+                    <iframe class="demo-frame" id="synth-frame"
+                            src="synth_embed/index.html"
+                            title="Interactive synth: wooden-block knobs, oscillators, filter and mixers"
+                            allow="fullscreen"
+                            allowfullscreen
+                            loading="lazy"></iframe>
+                </div>
+
+                <script>
+                    (function () {
+                        var frame = document.getElementById('synth-frame');
+
+                        // The demo reports its height so the frame never scrolls
+                        window.addEventListener('message', function (e) {
+                            if (e.source !== frame.contentWindow || !e.data || !e.data.synthHeight) return;
+                            frame.style.height = e.data.synthHeight + 'px';
+                        });
+
+                        // Pause the drone while the demo is scrolled out of view
+                        if ('IntersectionObserver' in window) {
+                            new IntersectionObserver(function (entries) {
+                                if (frame.contentWindow) {
+                                    frame.contentWindow.postMessage({ synthVisible: entries[0].isIntersecting }, '*');
+                                }
+                            }, { threshold: 0.15 }).observe(frame);
+                        }
+                    })();
+                </script>
+            </section>
+
+
+            <!-- Project Content -->
+
+            <section class="project-content">
+
+                <img src="images/material_signal.webp" alt="Material and signal research">
+                <img src="images/sensory_cognitive.webp" alt="Sensory and cognitive interactions" loading="lazy">
+                <img src="images/finite_infinite.webp" alt="Finite and infinite interactions" loading="lazy">
+                <img src="images/phys_virt.webp" alt="Physical and virtual interactions" loading="lazy">
+
+                <img src="images/spoon1.webp" alt="Spoon instrument prototype 1" loading="lazy">
+                <img src="images/spoon2.webp" alt="Spoon instrument prototype 2" loading="lazy">
+                <img src="images/spoon_breadboard.webp" alt="Spoon circuit breadboard" loading="lazy">
+                <img src="images/spoon_ff.webp" alt="Spoon instrument development" loading="lazy">
+                <!-- Spoon 3: the interface image opens the playable sketch; minimize stops it -->
+                <div class="spoon-player" id="spoon3">
+                    <button class="spoon-poster" type="button" id="spoon3-open"
+                            aria-expanded="false" aria-controls="spoon3-panel">
+                        <img src="images/spoon3.webp"
+                             alt="Spoon 3's original 2024 digital interface: sliders for volume, rate, delay and loop beside an image of a spoon"
+                             loading="lazy">
+                        <span class="spoon-poster-label">▶ play spoon 3</span>
+                    </button>
+
+                    <div class="spoon-panel" id="spoon3-panel" hidden>
+                        <div class="spoon-bar">
+                            <span>spoon 3 — tap the spoon to play</span>
+                            <button class="spoon-minimize" type="button" id="spoon3-minimize">
+                                minimize –
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="project-caption">
+                    <a href="spoon3_embed/index.html" target="_blank" rel="noopener">open full page ↗</a>
+                    &nbsp;·&nbsp;
+                    <a href="spoon3_interaction/index.html" target="_blank" rel="noopener">original 2024 version ↗</a>
+                </p>
+
+                <script>
+                    (function () {
+                        var poster = document.getElementById('spoon3-open');
+                        var panel = document.getElementById('spoon3-panel');
+                        var frame = null;
+
+                        // Open: show the player (the sketch loads the first time only,
+                        // so slider settings survive minimizing)
+                        poster.addEventListener('click', function () {
+                            if (!frame) {
+                                frame = document.createElement('iframe');
+                                frame.className = 'spoon-frame';
+                                frame.src = 'spoon3_embed/index.html';
+                                frame.title = 'Spoon 3 — playable digital instrument prototype';
+                                panel.appendChild(frame);
+                            }
+                            poster.hidden = true;
+                            poster.setAttribute('aria-expanded', 'true');
+                            panel.hidden = false;
+                        });
+
+                        // Minimize: silence the sketch and fold back to the image
+                        document.getElementById('spoon3-minimize').addEventListener('click', function () {
+                            if (frame && frame.contentWindow) {
+                                frame.contentWindow.postMessage({ spoon3: 'stop' }, '*');
+                            }
+                            panel.hidden = true;
+                            poster.hidden = false;
+                            poster.setAttribute('aria-expanded', 'false');
+                            poster.scrollIntoView({ block: 'nearest' });
+                            poster.focus({ preventScroll: true });
+                        });
+
+                        // The embed reports its height so the frame never scrolls
+                        window.addEventListener('message', function (e) {
+                            if (!frame || e.source !== frame.contentWindow) return;
+                            if (e.data && e.data.spoon3Height) {
+                                frame.style.height = e.data.spoon3Height + 'px';
+                            }
+                        });
+                    })();
+                </script>
+
+                <img src="images/workshop_setup.webp" alt="Workshop setup" loading="lazy">
+                <img src="images/spoon_insight.webp" alt="Spoon workshop insights" loading="lazy">
+                <img src="images/sensory_bal.webp" alt="Sensory balance" loading="lazy">
+                <img src="images/sen_comp.webp" alt="Sensory comparison" loading="lazy">
+                <img src="images/standardization.webp" alt="Standardization research" loading="lazy">
+
+                <img src="images/contemp_core_proto.webp" alt="Core prototype" loading="lazy">
+                <img src="images/proto1.webp" alt="Prototype development" loading="lazy">
+                <img src="images/popstick_proto.webp" alt="Experimental prototype" loading="lazy">
+                <img src="images/guts.webp" alt="Internal electronics" loading="lazy">
+                <img src="images/gate3.webp" alt="Gate circuit" loading="lazy">
+                <img src="images/lpf.webp" alt="Low-pass filter circuit" loading="lazy">
+                <img src="images/schematic_dev.webp" alt="Schematic development" loading="lazy">
+
+                <img src="images/synth1_steel.webp" alt="Synthesizer construction" loading="lazy">
+                <img src="images/bed.webp" alt="Instrument installation" loading="lazy">
+                <img src="images/circles.webp" alt="Instrument interface" loading="lazy">
+                <img src="images/performance.webp" alt="Instrument performance" loading="lazy">
+                <img src="images/play.webp" alt="Instrument interaction" loading="lazy">
+
+                <div class="project-video">
+                    <iframe src="https://www.youtube-nocookie.com/embed/IZlP1dYNfaQ?rel=0"
+                            title="Contemporary interactions with analog synthesizers — promo video"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen></iframe>
+                </div>
+
+            </section>
+
+        </article>
+
+
+        <!-- Footer -->
+
+        <footer class="site-footer">
+            <a href="../index.html">← back to work</a>
+            <span>2025</span>
+        </footer>
+
+    </main>
 </body>
 
 </html>

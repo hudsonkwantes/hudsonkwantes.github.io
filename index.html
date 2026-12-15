@@ -1,10 +1,22 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hudson Kwantes — Portfolio</title>
+    <meta name="description" content="Portfolio of Hudson Kwantes — industrial design and sound.">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hudson Kwantes">
+    <meta property="og:title" content="Hudson Kwantes — Portfolio">
+    <meta property="og:description" content="Portfolio of Hudson Kwantes — industrial design and sound.">
+    <meta property="og:url" content="https://hudsonkwantes.ca/">
+    <meta property="og:image" content="https://hudsonkwantes.ca/thesis/images/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -12,16 +24,23 @@
     <main class="container">
 
         <header class="site-header">
-            <span class="site-name">hudson kwantes</span>
-            <span class="site-description">
-                industrial design / sound
-            </span>
+            <div class="site-identity">
+                <a href="index.html" class="site-name">hudson kwantes</a>
+                <span class="site-description">
+                    industrial design / sound
+                </span>
+            </div>
+
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="index.html" aria-current="page">work</a>
+                <a href="profile/">profile</a>
+            </nav>
         </header>
 
         <section class="projects">
-            <a class="project" href="thesis/index.html">
-                <img src="thesis/images/contemp_core_proto.png"
-                     alt="Experimental synthesizer design project">
+            <a class="project-card" href="thesis/index.html">
+                <img src="thesis/images/contemp_core_proto.webp"
+                     alt="Synthesizer prototype: a sloped grey card panel with six controls mounted on paper circles">
 
                 <div class="project-info">
                     <div>
@@ -32,15 +51,14 @@
                 </div>
             </a>
 
-
-            <a class="project" href="lamp/index.html">
-                <img src="lamp/images/lamp1.png"
-                    alt="Experimental design project">
+            <a class="project-card" href="lamp/index.html">
+                <img src="lamp/images/lamp1.webp"
+                    alt="Tall white lamp with a perforated metal shell, lit from inside and glowing against a dark wall">
 
                 <div class="project-info">
                     <div>
-                        <h2>project title</h2>
-                        <p>furniture design / lighting</p>
+                        <h2>drum standing lamp</h2>
+                        <p>lighting / furniture design</p>
                     </div>
                     <span class="project-arrow">↗</span>
                 </div>

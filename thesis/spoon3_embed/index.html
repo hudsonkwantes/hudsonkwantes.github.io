@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Spoon 3 — Hudson Kwantes</title>
+
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../style.css">
+
+    <!-- p5 + p5.sound are shared with the original sketch in ../spoon3_interaction/ -->
+    <script src="../spoon3_interaction/p5.min.js"></script>
+    <script src="../spoon3_interaction/p5.sound.min.js"></script>
+</head>
+
+<body class="spoon-embed">
+
+    <div class="spoon">
+
+        <!-- Instrument -->
+
+        <div class="spoon-instrument">
+            <button class="spoon-play" id="play" type="button" aria-label="Play the spoon sound" disabled>
+                <img src="spoon.webp" alt="Spoon">
+                <!-- Placeholder spoon from the original sketch (Pinterest); swap for your own photo -->
+
+                <span class="spoon-hint" id="status">loading sound…</span>
+            </button>
+
+            <div class="spoon-playhead" aria-hidden="true">
+                <div class="spoon-playhead-fill" id="playhead"></div>
+            </div>
+        </div>
+
+
+        <!-- Controls -->
+
+        <div class="spoon-controls">
+
+            <div class="spoon-group">
+                <h3>sound</h3>
+
+                <label class="spoon-control">
+                    <span>volume</span>
+                    <output id="amp-out">0.50</output>
+                    <input type="range" id="amp" min="0" max="1" step="0.01" value="0.5" disabled>
+                </label>
+
+                <label class="spoon-control">
+                    <span>rate</span>
+                    <output id="rate-out">1.00</output>
+                    <input type="range" id="rate" min="0" max="2" step="0.01" value="1" disabled>
+                </label>
+            </div>
+
+            <div class="spoon-group">
+                <h3>delay</h3>
+
+                <label class="spoon-control">
+                    <span>feedback</span>
+                    <output id="feedback-out">0.00</output>
+                    <!-- p5.Delay throws at feedback >= 1, so the max is just below it -->
+                    <input type="range" id="feedback" min="0" max="0.95" step="0.01" value="0" disabled>
+                </label>
+
+                <label class="spoon-control">
+                    <span>time</span>
+                    <output id="time-out">0.00</output>
+                    <input type="range" id="time" min="0" max="1" step="0.01" value="0" disabled>
+                </label>
+            </div>
+
+            <div class="spoon-group">
+                <h3>loop</h3>
+
+                <label class="spoon-toggle">
+                    <input type="checkbox" id="loop" disabled>
+                    <span>loop on / off</span>
+                </label>
+
+                <label class="spoon-control">
+                    <span>start</span>
+                    <output id="loop-start-out">0.00</output>
+                    <input type="range" id="loop-start" min="0" max="1" step="0.01" value="0" disabled>
+                </label>
+
+                <label class="spoon-control">
+                    <span>length</span>
+                    <output id="loop-length-out">1.00</output>
+                    <input type="range" id="loop-length" min="0" max="1" step="0.01" value="1" disabled>
+                </label>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="sketch.js"></script>
+</body>
+
+</html>
