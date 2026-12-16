@@ -288,6 +288,287 @@ a {
 }
 
 
+/* Project pages: hero image */
+
+.project-hero {
+    margin: 0 0 clamp(30px, 5vw, 70px);
+}
+
+.project-hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* Project pages: stages (title + description, four images, the rest behind "more") */
+
+.project-stages {
+    margin-top: clamp(50px, 8vw, 110px);
+}
+
+.stage {
+    margin-bottom: clamp(50px, 8vw, 110px);
+    padding-top: 16px;
+    border-top: 1px solid #ddd;
+}
+
+.stage-header {
+    display: grid;
+    grid-template-columns: 50px 220px 1fr;
+    gap: 0 clamp(16px, 3vw, 40px);
+    align-items: baseline;
+    margin-bottom: clamp(20px, 3vw, 36px);
+}
+
+.stage-number {
+    margin: 0;
+    color: #aaa;
+    font-size: 12px;
+}
+
+.stage-header h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.stage-description {
+    max-width: 560px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.stage-description p {
+    margin: 0 0 1em;
+}
+
+.stage-description p:last-child {
+    margin-bottom: 0;
+}
+
+/* A stage's cover image is the toggle: click it to drop down the rest */
+
+.stage-more summary {
+    display: block;
+    list-style: none;
+    cursor: pointer;
+}
+
+.stage-more summary::-webkit-details-marker {
+    display: none;
+}
+
+.stage-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: opacity 0.2s ease;
+}
+
+.stage-more summary:hover .stage-cover {
+    opacity: 0.85;
+}
+
+.stage-more summary:focus-visible {
+    outline: 1px solid #222;
+    outline-offset: 4px;
+}
+
+.stage-toggle {
+    display: inline-block;
+    margin-top: 18px;
+    border-bottom: 1px solid #aaa;
+    color: #222;
+    font-size: 13px;
+}
+
+.stage-more summary:hover .stage-toggle {
+    opacity: 0.6;
+}
+
+.stage-more[open] .stage-toggle {
+    display: none;
+}
+
+/* "show less" closes the stage from the bottom of what it opened */
+.stage-less {
+    display: inline-block;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid #aaa;
+    background: none;
+    color: #222;
+    font: 13px Arial, Helvetica, sans-serif;
+    cursor: pointer;
+}
+
+.stage-less:hover {
+    opacity: 0.6;
+}
+
+.stage-rest > :has(+ .stage-less) {
+    margin-bottom: 28px;
+}
+
+.stage-rest {
+    margin-top: clamp(30px, 5vw, 70px);
+}
+
+/* the cover's note shows only once the stage is open, just under the cover */
+.stage-rest:has(> .stage-text:first-child) {
+    margin-top: 22px;
+}
+
+.stage-rest > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 0 clamp(30px, 5vw, 70px);
+}
+
+.stage-rest > :last-child {
+    margin-bottom: 0;
+}
+
+/* Session recordings: a small play button, a hairline track, the time */
+
+/* Session recordings: a small play button, a hairline track, the time */
+
+.audio-clip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+    color: #888;
+    font-size: 12px;
+}
+
+.audio-play {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid #222;
+    border-radius: 50%;
+    background: none;
+    color: #222;
+    font: 10px/1 Arial, Helvetica, sans-serif;
+    cursor: pointer;
+}
+
+.audio-play:hover,
+.audio-clip.is-playing .audio-play {
+    background: #222;
+    color: #fafaf8;
+}
+
+.audio-play:focus-visible {
+    outline: 1px solid #222;
+    outline-offset: 3px;
+}
+
+.audio-label {
+    flex: none;
+}
+
+.audio-track {
+    position: relative;
+    flex: 1;
+    height: 13px;
+    cursor: pointer;
+}
+
+.audio-track::before,
+.audio-progress {
+    position: absolute;
+    left: 0;
+    top: 6px;
+    height: 1px;
+}
+
+.audio-track::before {
+    content: '';
+    right: 0;
+    background: #ccc;
+}
+
+.audio-progress {
+    width: 0;
+    background: #222;
+}
+
+.audio-time {
+    flex: none;
+    min-width: 2.5em;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* The session recordings sit together, just under the sessions note */
+.stage-text:has(+ .audio-group) {
+    margin-bottom: 18px;
+}
+
+.audio-group {
+    max-width: 560px;
+    margin: 0 0 clamp(30px, 5vw, 70px);
+}
+
+.audio-group .audio-clip {
+    margin-top: 0;
+}
+
+.audio-group .audio-clip + .audio-clip {
+    margin-top: 10px;
+}
+
+.audio-group .audio-label {
+    min-width: 9.5em;
+}
+
+
+/* Notes: every note sits just under the picture it describes,
+   then a big gap before the next picture */
+
+.stage-text {
+    max-width: 560px;
+    margin: 0 0 clamp(30px, 5vw, 70px);
+}
+
+/* a picture (or player, or recordings) followed by its note: keep them close */
+.stage-rest > img:has(+ .stage-text),
+.spoon-player:has(+ .stage-text),
+.audio-group:has(+ .stage-text) {
+    margin-bottom: 22px;
+}
+
+/* two notes under the same picture */
+.stage-text:has(+ .stage-text) {
+    margin-bottom: 36px;
+}
+
+.stage-text h3 {
+    margin: 0 0 10px;
+    color: #888;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.stage-text p {
+    margin: 0 0 1em;
+    line-height: 1.6;
+}
+
+.stage-text p:last-child {
+    margin-bottom: 0;
+}
+
+.stage-text strong {
+    font-weight: 700;
+}
+
+
 /* Thesis: spoon 3 player (click-to-load poster + frame) */
 
 .spoon-player {
@@ -304,7 +585,10 @@ a {
     cursor: pointer;
 }
 
-.project-content .spoon-poster img {
+.spoon-poster img {
+    display: block;
+    width: 100%;
+    height: auto;
     margin: 0;
     transition: opacity 0.2s ease;
 }
@@ -338,35 +622,9 @@ a {
     display: none;
 }
 
-.spoon-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
-    margin-bottom: 14px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #ddd;
-    color: #888;
-    font-size: 12px;
-}
-
-.spoon-minimize {
-    padding: 0;
-    border: 0;
-    border-bottom: 1px solid #aaa;
-    background: none;
-    color: #222;
-    font: 13px Arial, Helvetica, sans-serif;
-    cursor: pointer;
-}
-
-.spoon-minimize:hover {
-    opacity: 0.6;
-}
-
-.spoon-minimize:focus-visible {
-    outline: 1px solid #222;
-    outline-offset: 3px;
+/* Open spoon 3 uses the synth demos' toolbar */
+.spoon-panel a.synth-reset {
+    text-decoration: none;
 }
 
 .spoon-frame {
@@ -543,18 +801,42 @@ a {
     margin-bottom: clamp(30px, 5vw, 70px);
 }
 
+.demo-tabs {
+    display: flex;
+    flex-wrap: wrap;
+}
+
 .demo-tab {
-    display: inline-block;
     position: relative;
     z-index: 1;
     margin: 0 0 -1px;
     padding: 8px 16px;
-    border: 1px solid #ddd;
+    border: 1px solid transparent;
+    background: none;
+    color: #888;
+    font: 13px Arial, Helvetica, sans-serif;
+    cursor: pointer;
+}
+
+.demo-tab:hover {
+    color: #222;
+}
+
+.demo-tab[aria-selected="true"] {
+    border-color: #ddd;
     border-bottom-color: #fafaf8;
     background: #fafaf8;
     color: #222;
-    font-size: 13px;
-    font-weight: 400;
+    cursor: default;
+}
+
+.demo-tab:focus-visible {
+    outline: 1px solid #222;
+    outline-offset: -4px;
+}
+
+.demo-panel[hidden] {
+    display: none;
 }
 
 .demo-panel {
@@ -585,26 +867,10 @@ a {
     margin: 0 auto;
 }
 
-/* Opened on its own page, or in full screen: fit the whole instrument in the window */
+/* Opened on its own page: fit the whole instrument in the window */
 
 .synth-standalone .synth {
-    max-width: min(1200px, calc((100vh - 180px) * 1260 / 540));
-}
-
-html:fullscreen {
-    background: #fafaf8;
-}
-
-.synth-embed.synth-full {
-    display: flex;
-    align-items: center;
-    min-height: 100vh;
-    padding: 24px clamp(16px, 3vw, 40px);
-}
-
-.synth-full .synth {
-    width: 100%;
-    max-width: calc((100vh - 110px) * 1260 / 540);
+    max-width: min(1200px, calc((100vh - 180px) * var(--synth-ratio, 3)));
 }
 
 .synth-toolbar {
@@ -657,7 +923,7 @@ html:fullscreen {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 1260 / 540;
+    aspect-ratio: var(--synth-ratio, 3);
     touch-action: none;
     -webkit-user-select: none;
     user-select: none;
@@ -771,6 +1037,17 @@ html:fullscreen {
 @media (max-width: 600px) {
     .container {
         padding: 24px 16px;
+    }
+
+    /* thesis stages: one column */
+
+    .stage-header {
+        grid-template-columns: 36px 1fr;
+    }
+
+    .stage-description {
+        grid-column: 1 / -1;
+        margin-top: 12px;
     }
 
     /* header + footer */

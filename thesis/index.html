@@ -54,6 +54,13 @@
             </header>
 
 
+            <!-- Final deliverables: the two synths -->
+
+            <figure class="project-hero">
+                <img src="images/play_hero.jpg" alt="People playing the two finished synths side by side: the wooden-disc synth and the wooden-block synth">
+            </figure>
+
+
             <!-- Summary + Details -->
 
             <section class="project-intro">
@@ -88,155 +95,458 @@
             </section>
 
 
-            <!-- Demo: interactive synth -->
+            <!-- Demos: both synths, one tab each -->
 
-            <section class="project-demo" aria-labelledby="synth-demo-title">
-                <h2 class="demo-tab" id="synth-demo-title">synth — interactive demo</h2>
+            <section class="project-demo" aria-label="interactive demos">
+                <div class="demo-tabs" role="tablist">
+                    <button class="demo-tab" type="button" role="tab" id="demo-tab-1"
+                            aria-selected="true" aria-controls="demo-panel-1">synth 1 — interactive demo</button>
+                    <button class="demo-tab" type="button" role="tab" id="demo-tab-2"
+                            aria-selected="false" aria-controls="demo-panel-2" tabindex="-1">synth 2 — interactive demo</button>
+                </div>
 
-                <div class="demo-panel">
-                    <iframe class="demo-frame" id="synth-frame"
+                <div class="demo-panel" role="tabpanel" id="demo-panel-1" aria-labelledby="demo-tab-1">
+                    <iframe class="demo-frame synth-frame"
                             src="synth_embed/index.html"
-                            title="Interactive synth: wooden-block knobs, oscillators, filter and mixers"
+                            title="Interactive synth 1: wooden-block knobs, oscillators, filter and mixers"
                             allow="fullscreen"
                             allowfullscreen
                             loading="lazy"></iframe>
                 </div>
 
-                <script>
-                    (function () {
-                        var frame = document.getElementById('synth-frame');
-
-                        // The demo reports its height so the frame never scrolls
-                        window.addEventListener('message', function (e) {
-                            if (e.source !== frame.contentWindow || !e.data || !e.data.synthHeight) return;
-                            frame.style.height = e.data.synthHeight + 'px';
-                        });
-
-                        // Pause the drone while the demo is scrolled out of view
-                        if ('IntersectionObserver' in window) {
-                            new IntersectionObserver(function (entries) {
-                                if (frame.contentWindow) {
-                                    frame.contentWindow.postMessage({ synthVisible: entries[0].isIntersecting }, '*');
-                                }
-                            }, { threshold: 0.15 }).observe(frame);
-                        }
-                    })();
-                </script>
+                <div class="demo-panel" role="tabpanel" id="demo-panel-2" aria-labelledby="demo-tab-2" hidden>
+                    <iframe class="demo-frame synth-frame"
+                            src="synth2_embed/index.html"
+                            title="Interactive synth 2: wooden discs controlling an FM voice, a looping envelope and a VCA"
+                            allow="fullscreen"
+                            allowfullscreen
+                            loading="lazy"></iframe>
+                </div>
             </section>
 
+            <script>
+                (function () {
+                    var tabs = document.querySelectorAll('.demo-tab');
+                    var frames = document.querySelectorAll('.synth-frame');
+                    var onScreen = false;
 
-            <!-- Project Content -->
-
-            <section class="project-content">
-
-                <img src="images/material_signal.webp" alt="Material and signal research">
-                <img src="images/sensory_cognitive.webp" alt="Sensory and cognitive interactions" loading="lazy">
-                <img src="images/finite_infinite.webp" alt="Finite and infinite interactions" loading="lazy">
-                <img src="images/phys_virt.webp" alt="Physical and virtual interactions" loading="lazy">
-
-                <img src="images/spoon1.webp" alt="Spoon instrument prototype 1" loading="lazy">
-                <img src="images/spoon2.webp" alt="Spoon instrument prototype 2" loading="lazy">
-                <img src="images/spoon_breadboard.webp" alt="Spoon circuit breadboard" loading="lazy">
-                <img src="images/spoon_ff.webp" alt="Spoon instrument development" loading="lazy">
-                <!-- Spoon 3: the interface image opens the playable sketch; minimize stops it -->
-                <div class="spoon-player" id="spoon3">
-                    <button class="spoon-poster" type="button" id="spoon3-open"
-                            aria-expanded="false" aria-controls="spoon3-panel">
-                        <img src="images/spoon3.webp"
-                             alt="Spoon 3's original 2024 digital interface: sliders for volume, rate, delay and loop beside an image of a spoon"
-                             loading="lazy">
-                        <span class="spoon-poster-label">▶ play spoon 3</span>
-                    </button>
-
-                    <div class="spoon-panel" id="spoon3-panel" hidden>
-                        <div class="spoon-bar">
-                            <span>spoon 3 — tap the spoon to play</span>
-                            <button class="spoon-minimize" type="button" id="spoon3-minimize">
-                                minimize –
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <p class="project-caption">
-                    <a href="spoon3_embed/index.html" target="_blank" rel="noopener">open full page ↗</a>
-                    &nbsp;·&nbsp;
-                    <a href="spoon3_interaction/index.html" target="_blank" rel="noopener">original 2024 version ↗</a>
-                </p>
-
-                <script>
-                    (function () {
-                        var poster = document.getElementById('spoon3-open');
-                        var panel = document.getElementById('spoon3-panel');
-                        var frame = null;
-
-                        // Open: show the player (the sketch loads the first time only,
-                        // so slider settings survive minimizing)
-                        poster.addEventListener('click', function () {
-                            if (!frame) {
-                                frame = document.createElement('iframe');
-                                frame.className = 'spoon-frame';
-                                frame.src = 'spoon3_embed/index.html';
-                                frame.title = 'Spoon 3 — playable digital instrument prototype';
-                                panel.appendChild(frame);
+                    // Only the demo in the open tab may play, and only while on screen
+                    function tellVisibility() {
+                        frames.forEach(function (frame) {
+                            var shown = !frame.parentNode.hidden;
+                            if (frame.contentWindow) {
+                                frame.contentWindow.postMessage({ synthVisible: shown && onScreen }, '*');
                             }
-                            poster.hidden = true;
-                            poster.setAttribute('aria-expanded', 'true');
-                            panel.hidden = false;
+                        });
+                    }
+
+                    function select(tab) {
+                        tabs.forEach(function (t) {
+                            var on = t === tab;
+                            t.setAttribute('aria-selected', String(on));
+                            t.tabIndex = on ? 0 : -1;
+                            document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+                        });
+                        tellVisibility();
+                    }
+
+                    tabs.forEach(function (tab, i) {
+                        tab.addEventListener('click', function () { select(tab); });
+                        tab.addEventListener('keydown', function (e) {
+                            if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+                            var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+                            select(next);
+                            next.focus();
+                        });
+                    });
+
+                    // Each demo reports its height so its frame never scrolls
+                    window.addEventListener('message', function (e) {
+                        if (!e.data || !e.data.synthHeight) return;
+                        frames.forEach(function (frame) {
+                            if (e.source === frame.contentWindow) frame.style.height = e.data.synthHeight + 'px';
+                        });
+                    });
+
+                    // Pause the sound while the demos are scrolled out of view
+                    if ('IntersectionObserver' in window) {
+                        new IntersectionObserver(function (entries) {
+                            onScreen = entries[0].isIntersecting;
+                            tellVisibility();
+                        }, { threshold: 0.15 }).observe(document.querySelector('.project-demo'));
+                    } else {
+                        onScreen = true;
+                    }
+                })();
+            </script>
+
+
+            <!-- Stages of the work: one cover image each; click it to drop down the rest -->
+
+            <div class="project-stages">
+
+                <section class="stage" aria-labelledby="stage-research">
+                    <header class="stage-header">
+                        <p class="stage-number">01</p>
+                        <h2 id="stage-research">research</h2>
+                        <div class="stage-description">
+                            <p>
+                                A computer can produce almost any sound imaginable, yet musicians keep returning to acoustic and analog instruments. Why? The research broke musical technologies down by how they carry sound, from the player&rsquo;s hands to the listener&rsquo;s ear, and traced a shift from signal to symbol: as instruments move from acoustic to analog to digital, what they can do grows, but what the player can feel shrinks.
+                            </p>
+                        </div>
+                    </header>
+
+
+                    <details class="stage-more">
+                        <summary>
+                            <img class="stage-cover" src="images/material_signal.webp" alt="Material and signal research" loading="lazy">
+                            <span class="stage-toggle">+ 3 more</span>
+                        </summary>
+                        <div class="stage-rest">
+                        <div class="stage-text">
+                            <h3>signal flow</h3>
+                            <p>
+                                Every instrument passes through the same four stages: a player, a material, a signal, and the sound that returns. In a lute, strings and wood vibrate the air directly. In a synthesizer, the material is electronic hardware and the signal is voltage. In software, the material is code and the signal is binary &mdash; the player&rsquo;s gestures have to be mapped and converted before any sound comes back.
+                            </p>
+                        </div>
+                        <img src="images/sensory_cognitive.webp" alt="Sensory and cognitive interactions" loading="lazy">
+                        <div class="stage-text">
+                            <h3>signal and symbol</h3>
+                            <p>
+                                Lined up, the three technologies form a spectrum. Acoustic and analog instruments carry a direct signal: you learn them through your senses and your body. Digital instruments carry an abstracted, symbolic one: you learn them through thought and interpretation. Following Thor Magnusson&rsquo;s <em>Sonic Writing</em>, musical possibility grows from left to right, while sensory knowledge shrinks.
+                            </p>
+                        </div>
+                        <img src="images/finite_infinite.webp" alt="Finite and infinite interactions" loading="lazy">
+                        <div class="stage-text">
+                            <h3>finite and infinite</h3>
+                            <p>
+                                The two ends trade limits. A guitar string can never be strummed exactly the same way twice, so its interactions are infinite, but its sound is bounded by its materials. A digital instrument is the reverse: code puts no theoretical limit on sound, but every interaction has to be measurable for the computer, so the ways in are finite.
+                            </p>
+                        </div>
+                        <img src="images/phys_virt.webp" alt="Physical and virtual interactions" loading="lazy">
+                        <div class="stage-text">
+                            <h3>room and window</h3>
+                            <p>
+                                Two images capture the difference. A physical instrument is a room: you can&rsquo;t leave it, but you can move to any point inside it. A digital instrument is a window: you can see infinitely far, but you can&rsquo;t step through.
+                            </p>
+                        </div>
+                        <div class="stage-text">
+                            <h3>what it led to</h3>
+                            <p>
+                                Instead of seeing technology solely as a means to an end, the nature of analog electronics is valuable for the knowledge they impart through direct physical interactions.
+                            </p>
+                            <p>
+                                The tool as an extension of the body; electricity at our fingertips.
+                            </p>
+                        </div>
+                        <button class="stage-less" type="button">– show less</button>
+                        </div>
+                    </details>
+                </section>
+
+                <section class="stage" aria-labelledby="stage-spoon">
+                    <header class="stage-header">
+                        <p class="stage-number">02</p>
+                        <h2 id="stage-spoon">spoon workshop</h2>
+                        <div class="stage-description">
+                            <p>
+                                To test this, the question became practical: how does a musical object shape someone&rsquo;s experience when it&rsquo;s placed in different material and technological contexts? The object was a spoon, built three ways.
+                            </p>
+                        </div>
+                    </header>
+
+
+                    <details class="stage-more">
+                        <summary>
+                            <img class="stage-cover" src="images/spoon1.webp" alt="Spoon instrument prototype 1" loading="lazy">
+                            <span class="stage-toggle">+ 6 more</span>
+                        </summary>
+                        <div class="stage-rest">
+                        <div class="stage-text">
+                            <h3>spoon 1 &mdash; acoustic</h3>
+                            <p>
+                                A spoon fitted with a wooden handle: the most primitive kind of instrument, rooted in folk music practice.
+                            </p>
+                        </div>
+                        <img src="images/spoon2.webp" alt="Spoon instrument prototype 2" loading="lazy">
+                        <img src="images/spoon_breadboard.webp" alt="Spoon circuit breadboard" loading="lazy">
+                        <img src="images/spoon_ff.webp" alt="Spoon instrument development" loading="lazy">
+                        <div class="stage-text">
+                            <h3>spoon 2 &mdash; analog</h3>
+                            <p>
+                                An electromagnet and a piezo microphone turn the spoon&rsquo;s tiny vibrations into sound. Inspired by Korg Berlin&rsquo;s acoustic-synthesis instruments.
+                            </p>
+                        </div>
+                        <!-- Spoon 3: the interface image opens the playable sketch; minimize stops it -->
+                        <div class="spoon-player" id="spoon3">
+                            <button class="spoon-poster" type="button" id="spoon3-open"
+                                    aria-expanded="false" aria-controls="spoon3-panel">
+                                <img src="images/spoon3.webp"
+                                     alt="Spoon 3's original 2024 digital interface: sliders for volume, rate, delay and loop beside an image of a spoon"
+                                     loading="lazy">
+                                <span class="spoon-poster-label">▶ play spoon 3</span>
+                            </button>
+
+                            <div class="spoon-panel" id="spoon3-panel" hidden>
+                                <div class="synth-toolbar">
+                                    <span class="synth-hint">tap the spoon to play · slide to shape the sound</span>
+                                    <a class="synth-reset" href="spoon3_interaction/index.html" target="_blank" rel="noopener">original 2024 version ↗</a>
+                                    <button class="synth-reset" type="button" id="spoon3-fullscreen">full page ↗</button>
+                                    <button class="synth-reset" type="button" id="spoon3-minimize">minimize –</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stage-text">
+                            <h3>spoon 3 &mdash; digital</h3>
+                            <p>
+                                A pre-recorded sampler, looper and delay built with p5.js and played through an on-screen interface. Try it above.
+                            </p>
+                        </div>
+                        <img src="images/workshop_setup.webp" alt="Workshop setup" loading="lazy">
+                        <div class="stage-text">
+                            <h3>the sessions</h3>
+                            <p>
+                                Each session moved from play to performance. Participants first explored the instrument freely, to draw out its sensory qualities, then prepared and performed a short improvisation conveying an emotion, to test its musical ones. A debrief and interview followed, and every interaction and sound was recorded. Three people completed the full sessions; more than thirty played with the spoons informally.
+                            </p>
+                        </div>
+                        <div class="audio-group" aria-label="session recordings">
+                            <div class="audio-clip" data-src="audio/spoon1-session.mp3">
+                                <button class="audio-play" type="button" aria-label="play the spoon 1 session recording">&#9654;</button>
+                                <span class="audio-label">spoon 1 &mdash; acoustic</span>
+                                <span class="audio-track"><span class="audio-progress"></span></span>
+                                <span class="audio-time">0:11</span>
+                            </div>
+                            <div class="audio-clip" data-src="audio/spoon2-session.mp3">
+                                <button class="audio-play" type="button" aria-label="play the spoon 2 session recording">&#9654;</button>
+                                <span class="audio-label">spoon 2 &mdash; analog</span>
+                                <span class="audio-track"><span class="audio-progress"></span></span>
+                                <span class="audio-time">0:20</span>
+                            </div>
+                            <div class="audio-clip" data-src="audio/spoon3-session.mp3">
+                                <button class="audio-play" type="button" aria-label="play the spoon 3 session recording">&#9654;</button>
+                                <span class="audio-label">spoon 3 &mdash; digital</span>
+                                <span class="audio-track"><span class="audio-progress"></span></span>
+                                <span class="audio-time">0:18</span>
+                            </div>
+                        </div>
+                        <img src="images/spoon_insight.webp" alt="Spoon workshop insights" loading="lazy">
+                        <div class="stage-text">
+                            <h3>findings</h3>
+                            <p>
+                                The acoustic spoon leaned on its surroundings &mdash; tabletops, knuckles, shirt buttons &mdash; and put the whole burden on the player. It was heavy and robust, &ldquo;frustrating in the best way&rdquo;; one participant said it &ldquo;opened my mind.&rdquo; Most found themselves starting from foundations: what can I do, rather than what can it do.
+                            </p>
+                            <p>
+                                The analog spoon turned sound into movement. Its sounds were transient and unpredictable, fingers became fine controls, and it gave back a wider range of sound than players put in. It held attention longest, in both exploration and performance.
+                            </p>
+                            <p>
+                                The digital spoon narrowed everything to a single point of control: hands became a cursor, and attention drifted to the numbers on screen. As one participant put it, &ldquo;I feel like the computer is the instrument, not the spoon.&rdquo;
+                            </p>
+                        </div>
+                        <div class="stage-text">
+                            <h3>what it changed</h3>
+                            <p>
+                                The analog spoon was the clear favourite, but touch alone didn&rsquo;t explain why: the acoustic spoon is just as tactile. The difference was how the effort was shared. The acoustic spoon relied entirely on the player; the analog spoon took on part of the work &mdash; roughly seventy to thirty, tool to body &mdash; and gave back musicality in proportion. That shifted the thesis from sensory knowledge to <strong>the sensory interactions that mediate human agency and technological capability.</strong>
+                            </p>
+                        </div>
+                        <button class="stage-less" type="button">– show less</button>
+                        </div>
+                    </details>
+                </section>
+
+                <section class="stage" aria-labelledby="stage-proto">
+                    <header class="stage-header">
+                        <p class="stage-number">03</p>
+                        <h2 id="stage-proto">conceptualization / prototyping</h2>
+                        <div class="stage-description">
+                            <p>
+                                [A few sentences on this stage: what you were asking,
+                                what you did, and what it led to.]
+                            </p>
+                        </div>
+                    </header>
+
+                    <details class="stage-more">
+                        <summary>
+                            <img class="stage-cover" src="images/sensory_bal.webp" alt="Sensory balance" loading="lazy">
+                            <span class="stage-toggle">+ 13 more</span>
+                        </summary>
+                        <div class="stage-rest">
+                        <img src="images/sen_comp.webp" alt="Sensory comparison" loading="lazy">
+                        <img src="images/standardization.webp" alt="Standardization research" loading="lazy">
+                        <img src="images/contemp_core_proto.webp" alt="Core prototype" loading="lazy">
+                        <img src="images/proto1.webp" alt="Prototype development" loading="lazy">
+                        <img src="images/popstick_proto.webp" alt="Experimental prototype" loading="lazy">
+                        <img src="images/guts.webp" alt="Internal electronics" loading="lazy">
+                        <img src="images/gate3.webp" alt="Gate circuit" loading="lazy">
+                        <img src="images/lpf.webp" alt="Low-pass filter circuit" loading="lazy">
+                        <img src="images/schematic_dev.webp" alt="Schematic development" loading="lazy">
+                        <img src="images/synth1_steel.webp" alt="Synthesizer construction" loading="lazy">
+                        <img src="images/bed.webp" alt="Instrument installation" loading="lazy">
+                        <img src="images/circles.webp" alt="Instrument interface" loading="lazy">
+                        <img src="images/performance.webp" alt="Instrument performance" loading="lazy">
+                        <button class="stage-less" type="button">– show less</button>
+                        </div>
+                    </details>
+                </section>
+            </div>
+
+
+            <!-- Promo video -->
+
+            <div class="project-video">
+                <iframe src="https://www.youtube-nocookie.com/embed/IZlP1dYNfaQ?rel=0"
+                        title="Contemporary interactions with analog synthesizers — promo video"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen></iframe>
+            </div>
+
+
+            <script>
+                (function () {
+                    // Session recordings: one plays at a time; the file loads on first play
+                    var clips = [];
+                    document.querySelectorAll('.audio-clip').forEach(function (clip) {
+                        var button = clip.querySelector('.audio-play');
+                        var track = clip.querySelector('.audio-track');
+                        var bar = clip.querySelector('.audio-progress');
+                        var time = clip.querySelector('.audio-time');
+                        var total = time.textContent;
+                        var audio = null;
+
+                        function fmt(t) {
+                            t = Math.max(0, Math.round(t));
+                            return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2);
+                        }
+                        function show(playing) {
+                            clip.classList.toggle('is-playing', playing);
+                            button.innerHTML = playing ? '&#10073;&#10073;' : '&#9654;';
+                            button.setAttribute('aria-label', button.getAttribute('aria-label').replace(/^(play|pause)/, playing ? 'pause' : 'play'));
+                        }
+                        function load() {
+                            if (audio) return audio;
+                            audio = new Audio(clip.dataset.src);
+                            audio.preload = 'auto';
+                            audio.addEventListener('timeupdate', function () {
+                                if (!audio.duration) return;
+                                bar.style.width = (audio.currentTime / audio.duration * 100) + '%';
+                                time.textContent = fmt(audio.currentTime);
+                            });
+                            audio.addEventListener('ended', function () {
+                                show(false);
+                                bar.style.width = '0%';
+                                time.textContent = total;
+                            });
+                            return audio;
+                        }
+                        var api = {
+                            stop: function () {
+                                if (audio && !audio.paused) audio.pause();
+                                show(false);
+                            }
+                        };
+                        clips.push(api);
+
+                        button.addEventListener('click', function () {
+                            var a = load();
+                            if (a.paused) {
+                                clips.forEach(function (c) { if (c !== api) c.stop(); });
+                                a.play();
+                                show(true);
+                            } else {
+                                api.stop();
+                            }
                         });
 
-                        // Minimize: silence the sketch and fold back to the image
-                        document.getElementById('spoon3-minimize').addEventListener('click', function () {
-                            if (frame && frame.contentWindow) {
-                                frame.contentWindow.postMessage({ spoon3: 'stop' }, '*');
-                            }
-                            panel.hidden = true;
-                            poster.hidden = false;
-                            poster.setAttribute('aria-expanded', 'false');
+                        // Click along the line to jump
+                        track.addEventListener('click', function (e) {
+                            var a = load();
+                            var r = track.getBoundingClientRect();
+                            var go = function () {
+                                a.currentTime = (e.clientX - r.left) / r.width * a.duration;
+                            };
+                            if (a.duration) go(); else a.addEventListener('loadedmetadata', go, { once: true });
+                        });
+                    });
+
+                    // "show less" at the bottom closes its stage and brings the cover back into view
+                    document.querySelectorAll('.stage-less').forEach(function (btn) {
+                        btn.addEventListener('click', function () {
+                            var d = btn.closest('details');
+                            d.open = false;
+                            var summary = d.querySelector('summary');
+                            if (summary.getBoundingClientRect().top < 0) summary.scrollIntoView({ block: 'start' });
+                            summary.focus({ preventScroll: true });
+                        });
+                    });
+
+                    // Closing a stage silences its recordings
+                    document.querySelectorAll('.stage-more').forEach(function (d) {
+                        d.addEventListener('toggle', function () {
+                            if (!d.open) clips.forEach(function (c) { c.stop(); });
+                        });
+                    });
+
+                    // Spoon 3 player
+                    var player = document.getElementById('spoon3');
+                    var poster = document.getElementById('spoon3-open');
+                    var panel = document.getElementById('spoon3-panel');
+                    var minimize = document.getElementById('spoon3-minimize');
+                    var fsButton = document.getElementById('spoon3-fullscreen');
+                    var frame = null;
+
+                    // Open: show the player (the sketch loads the first time only,
+                    // so slider settings survive minimizing)
+                    poster.addEventListener('click', function () {
+                        if (!frame) {
+                            frame = document.createElement('iframe');
+                            frame.className = 'spoon-frame';
+                            frame.allow = 'autoplay';   // lets its sound engine start straight away
+                            frame.src = 'spoon3_embed/index.html';
+                            frame.title = 'Spoon 3 — playable digital instrument prototype';
+                            panel.appendChild(frame);
+                        }
+                        poster.hidden = true;
+                        poster.setAttribute('aria-expanded', 'true');
+                        panel.hidden = false;
+                    });
+
+                    // Minimize: silence the sketch and fold back to the image
+                    function fold(refocus) {
+                        if (frame && frame.contentWindow) {
+                            frame.contentWindow.postMessage({ spoon3: 'stop' }, '*');
+                        }
+                        panel.hidden = true;
+                        poster.hidden = false;
+                        poster.setAttribute('aria-expanded', 'false');
+                        if (refocus) {
                             poster.scrollIntoView({ block: 'nearest' });
                             poster.focus({ preventScroll: true });
-                        });
+                        }
+                    }
+                    minimize.addEventListener('click', function () { fold(true); });
 
-                        // The embed reports its height so the frame never scrolls
-                        window.addEventListener('message', function (e) {
-                            if (!frame || e.source !== frame.contentWindow) return;
-                            if (e.data && e.data.spoon3Height) {
-                                frame.style.height = e.data.spoon3Height + 'px';
-                            }
-                        });
-                    })();
-                </script>
+                    // "full page": open spoon 3 on its own page in a new tab, silencing it here first
+                    fsButton.addEventListener('click', function () {
+                        if (frame && frame.contentWindow) frame.contentWindow.postMessage({ spoon3: 'stop' }, '*');
+                        window.open('spoon3_embed/index.html', '_blank');
+                    });
 
-                <img src="images/workshop_setup.webp" alt="Workshop setup" loading="lazy">
-                <img src="images/spoon_insight.webp" alt="Spoon workshop insights" loading="lazy">
-                <img src="images/sensory_bal.webp" alt="Sensory balance" loading="lazy">
-                <img src="images/sen_comp.webp" alt="Sensory comparison" loading="lazy">
-                <img src="images/standardization.webp" alt="Standardization research" loading="lazy">
+                    // Closing the stage's "more" also stops spoon 3
+                    player.closest('details').addEventListener('toggle', function (e) {
+                        if (!e.target.open) fold(false);
+                    });
 
-                <img src="images/contemp_core_proto.webp" alt="Core prototype" loading="lazy">
-                <img src="images/proto1.webp" alt="Prototype development" loading="lazy">
-                <img src="images/popstick_proto.webp" alt="Experimental prototype" loading="lazy">
-                <img src="images/guts.webp" alt="Internal electronics" loading="lazy">
-                <img src="images/gate3.webp" alt="Gate circuit" loading="lazy">
-                <img src="images/lpf.webp" alt="Low-pass filter circuit" loading="lazy">
-                <img src="images/schematic_dev.webp" alt="Schematic development" loading="lazy">
-
-                <img src="images/synth1_steel.webp" alt="Synthesizer construction" loading="lazy">
-                <img src="images/bed.webp" alt="Instrument installation" loading="lazy">
-                <img src="images/circles.webp" alt="Instrument interface" loading="lazy">
-                <img src="images/performance.webp" alt="Instrument performance" loading="lazy">
-                <img src="images/play.webp" alt="Instrument interaction" loading="lazy">
-
-                <div class="project-video">
-                    <iframe src="https://www.youtube-nocookie.com/embed/IZlP1dYNfaQ?rel=0"
-                            title="Contemporary interactions with analog synthesizers — promo video"
-                            loading="lazy"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            referrerpolicy="strict-origin-when-cross-origin"
-                            allowfullscreen></iframe>
-                </div>
-
-            </section>
+                    // The embed reports its height so the frame never scrolls
+                    window.addEventListener('message', function (e) {
+                        if (!frame || e.source !== frame.contentWindow) return;
+                        if (e.data && e.data.spoon3Height) {
+                            frame.style.height = e.data.spoon3Height + 'px';
+                        }
+                    });
+                })();
+            </script>
 
         </article>
 

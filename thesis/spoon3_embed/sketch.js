@@ -25,8 +25,20 @@ function preload() {
     spoonSound = loadSound('../spoon3_interaction/spoonDrop.mp3');
 }
 
+// Run fn once the audio engine is running. Starting the engine takes a moment,
+// and a sound started before it's running loses its opening (the clink itself).
+function whenAudioRuns(fn) {
+    const ctx = getAudioContext();
+    if (ctx.state === 'running') return fn();
+    ctx.resume().then(fn);
+}
+
 function setup() {
     noCanvas();
+
+    // The thesis page opens this frame from a click and lets it play sound,
+    // so start the engine now rather than on the first tap
+    getAudioContext().resume().catch(() => {});
 
     delay = new p5.Delay();
     delay.process(spoonSound, 0, 0);
@@ -91,7 +103,7 @@ function stopAll() {
 }
 
 function playOnce() {
-    userStartAudio();
+    if (getAudioContext().state !== 'running') return whenAudioRuns(playOnce);
     outputVolume(1);
 
     // Tapping the spoon while looping stops the loop, as in the original
@@ -110,7 +122,7 @@ function updateDelay() {
 }
 
 function toggleLoop() {
-    userStartAudio();
+    if (getAudioContext().state !== 'running') return whenAudioRuns(toggleLoop);
     outputVolume(1);
 
     if (controls.loop.checked) {

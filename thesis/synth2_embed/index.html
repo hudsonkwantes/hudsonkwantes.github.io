@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Synth 2 — Hudson Kwantes</title>
+
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../style.css">
+</head>
+
+<body class="synth-embed">
+
+    <div class="synth">
+
+        <div class="synth-toolbar">
+            <button class="synth-sound" type="button" id="sound" aria-pressed="false">▶ sound on</button>
+            <span class="synth-hint">spin the discs · drag between holes to re-patch</span>
+            <button class="synth-reset" type="button" id="reset">reset</button>
+            <button class="synth-reset" type="button" id="fullscreen">full page ↗</button>
+        </div>
+
+        <div class="synth-stage">
+            <canvas id="synth" role="img"
+                    aria-label="Top-down view of the second synth: eight wooden discs set into pockets in a wooden panel, controlling an FM voice, a looping envelope and a VCA, with patch cables between holes"></canvas>
+            <button class="synth-start" type="button" id="start">▶ start sound</button>
+        </div>
+
+    </div>
+
+    <script src="synth2.js"></script>
+</body>
+
+</html>
