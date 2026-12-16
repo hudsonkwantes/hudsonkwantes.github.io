@@ -89,20 +89,53 @@
 
             <section class="project-content">
 
-                <img src="images/lamp1.webp"
-                     alt="Tall white lamp with a perforated metal shell, lit from inside and glowing against a dark wall">
+                <!-- The hero is the toggle, as on the thesis stages: click it to drop down the process images -->
 
-                <!--
-                    Add more images below, in story order. Suggested:
-                    process sketches → models / mock-ups → fabrication → details → final in context.
-
-                    <img src="images/lamp2.webp" alt="[describe the image]" loading="lazy">
-
-                    Optional caption between images:
-                    <p class="project-caption">[short caption]</p>
-                -->
+                <details class="stage-more">
+                    <summary>
+                        <img class="stage-cover" src="images/standing_lamp.jpg"
+                             alt="White perforated metal lamp shade mounted on a chrome drum stand, standing on a concrete floor against a pale wall">
+                        <span class="stage-toggle">+ 18 more</span>
+                    </summary>
+                    <div class="stage-rest">
+                        <div class="image-grid">
+                            <img src="images/sketches.webp" alt="Pen sketches of shell profiles on dot-grid paper" loading="lazy">
+                            <img src="images/cardboard_mockup1.webp" alt="Cardboard mock-up of the shell, taped together, with the hole pattern drawn on in marker" loading="lazy">
+                            <img src="images/cardboard_mockup2.webp" alt="Folded cardboard mock-up made from a cereal box, seen from above" loading="lazy">
+                            <img src="images/cad_model.webp" alt="Exploded CAD render of the shell parts: two curved ends, a perforated front and a side panel" loading="lazy">
+                            <img src="images/shear.webp" alt="Floor-standing sheet metal shear in the workshop" loading="lazy">
+                            <img src="images/hand_punch.webp" alt="Hand punch used to make the holes in the steel" loading="lazy">
+                            <img src="images/ironworker.webp" alt="Ironworker machine in the workshop" loading="lazy">
+                            <img src="images/flat_parts.webp" alt="The cut steel parts laid out flat, including the perforated front and the panel with large holes" loading="lazy">
+                            <img src="images/welded_shell.webp" alt="Inside of the welded steel shell, looking down onto the perforated front" loading="lazy">
+                            <img src="images/weld_seam.webp" alt="Close-up of a weld bead along the curved end of the shell" loading="lazy">
+                            <img src="images/sandblaster.webp" alt="Sandblasting cabinet used to prepare the steel for painting" loading="lazy">
+                            <img src="images/shell_detail.webp" alt="Detail of the bare steel shell's curved top and perforated face, before painting" loading="lazy">
+                            <img src="images/paint_rack.webp" alt="The painted white shell hanging on a perforated rack to cure" loading="lazy">
+                            <img src="images/perforated_panel.webp" alt="Painted back panel with a grid of large round holes" loading="lazy">
+                            <img src="images/lamp_front.webp" alt="The finished lamp from the front, standing on a white shelf" loading="lazy">
+                            <img src="images/lamp_back.webp" alt="The finished lamp from behind, showing the back panel and the cable inside" loading="lazy">
+                            <img src="images/lamp_lit.webp" alt="The lamp switched on, light coming through the perforations" loading="lazy">
+                            <img src="images/lamp_glow.webp" alt="The lamp glowing in a dark room, casting a halo on the wall behind it" loading="lazy">
+                        </div>
+                        <button class="stage-less" type="button">– show less</button>
+                    </div>
+                </details>
 
             </section>
+
+            <script>
+                // "show less" at the bottom closes the images and brings the hero back into view
+                document.querySelectorAll('.stage-less').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        var d = btn.closest('details');
+                        d.open = false;
+                        var summary = d.querySelector('summary');
+                        if (summary.getBoundingClientRect().top < 0) summary.scrollIntoView({ block: 'start' });
+                        summary.focus({ preventScroll: true });
+                    });
+                });
+            </script>
 
         </article>
 

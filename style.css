@@ -171,7 +171,12 @@ a {
 /* Project pages: header */
 
 .project-header {
-    margin-bottom: clamp(30px, 5vw, 70px);
+    /* Pulled up so the first image starts at the same height as its card
+       on the homepage, and the image doesn't jump when you click through.
+       Top margin = homepage header's extra description line (21.5px)
+                    - this title block (43px) - the gap below it. */
+    --title-gap: clamp(12px, 1.4vw, 20px);
+    margin: calc(-21.5px - var(--title-gap)) 0 var(--title-gap);
 }
 
 .project-header h1 {
@@ -240,6 +245,29 @@ a {
     width: 100%;
     height: auto;
     margin: 0 0 clamp(30px, 5vw, 70px);
+}
+
+/* a hero that opens more images (same toggle as the thesis stages) */
+.project-content .stage-more {
+    margin-bottom: clamp(30px, 5vw, 70px);
+}
+
+.project-content .stage-cover {
+    margin: 0;
+}
+
+/* 2 × 2 (or longer) grid of square images */
+.image-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(8px, 1.2vw, 16px);
+    margin: 0 0 clamp(30px, 5vw, 70px);
+}
+
+.project-content .image-grid img {
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin: 0;
 }
 
 .project-caption {
@@ -1094,6 +1122,11 @@ a {
     }
 
     /* project pages */
+
+    .project-header {
+        /* same alignment on mobile: 20px - 40px title block - 12px gap */
+        margin: -32px 0 12px;
+    }
 
     .project-header h1 {
         font-size: 13px;
