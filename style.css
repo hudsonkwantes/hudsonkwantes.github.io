@@ -208,6 +208,23 @@ a {
     line-height: 1.6;
 }
 
+/* links up top that open each synth demo full-window */
+.project-demo-links {
+    margin: 18px 0 0;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.project-demo-links a {
+    border-bottom: 1px solid #aaa;
+    color: #222;
+    text-decoration: none;
+}
+
+.project-demo-links a:hover {
+    opacity: 0.6;
+}
+
 .project-details {
     margin: 0;
 }
@@ -336,7 +353,7 @@ a {
 }
 
 .stage {
-    margin-bottom: clamp(50px, 8vw, 110px);
+    margin-bottom: clamp(36px, 5vw, 64px);
     padding-top: 16px;
     border-top: 1px solid #ddd;
 }
@@ -346,7 +363,6 @@ a {
     grid-template-columns: 50px 220px 1fr;
     gap: 0 clamp(16px, 3vw, 40px);
     align-items: baseline;
-    margin-bottom: clamp(20px, 3vw, 36px);
 }
 
 .stage-number {
@@ -377,6 +393,7 @@ a {
 
 /* A stage's cover image is the toggle: click it to drop down the rest */
 
+/* The whole stage header is the toggle; "+ open" / "– close" sits under the description */
 .stage-more summary {
     display: block;
     list-style: none;
@@ -394,10 +411,6 @@ a {
     transition: opacity 0.2s ease;
 }
 
-.stage-more summary:hover .stage-cover {
-    opacity: 0.85;
-}
-
 .stage-more summary:focus-visible {
     outline: 1px solid #222;
     outline-offset: 4px;
@@ -405,7 +418,7 @@ a {
 
 .stage-toggle {
     display: inline-block;
-    margin-top: 18px;
+    margin-top: 16px;
     border-bottom: 1px solid #aaa;
     color: #222;
     font-size: 13px;
@@ -415,7 +428,8 @@ a {
     opacity: 0.6;
 }
 
-.stage-more[open] .stage-toggle {
+.stage-more[open] .when-closed,
+.stage-more:not([open]) .when-open {
     display: none;
 }
 
@@ -440,12 +454,12 @@ a {
 }
 
 .stage-rest {
-    margin-top: clamp(30px, 5vw, 70px);
+    margin-top: clamp(24px, 3vw, 36px);
 }
 
-/* the cover's note shows only once the stage is open, just under the cover */
-.stage-rest:has(> .stage-text:first-child) {
-    margin-top: 22px;
+/* a note about the first image sits just under it */
+.stage-rest > .stage-cover:has(+ .stage-text) {
+    margin-bottom: 22px;
 }
 
 .stage-rest > img {
@@ -880,25 +894,33 @@ a {
 }
 
 
-/* Synth embed page (thesis/synth_embed/) */
+/* Synth demos page (thesis/synths/), full-window or embedded */
 
 .synth-embed {
     padding: 2px;
 }
 
 .synth-embed.synth-standalone {
-    padding: 50px clamp(20px, 5vw, 64px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 16px clamp(16px, 3vw, 40px);
 }
 
 .synth {
-    max-width: 1200px;
+    max-width: var(--synth-cap, 1200px);
     margin: 0 auto;
 }
 
-/* Opened on its own page: fit the whole instrument in the window */
+/* Opened on its own page: as big as the window allows, with the whole
+   instrument (and both, stacked) in view so cables can reach every jack */
 
 .synth-standalone .synth {
-    max-width: min(1200px, calc((100vh - 180px) * var(--synth-ratio, 3)));
+    width: 100%;
+    min-width: 0;       /* don't let the canvas's pixel size widen the column */
+    max-width: calc((100vh - 80px) * var(--synth-ratio, 3));
 }
 
 .synth-toolbar {
@@ -908,19 +930,34 @@ a {
     margin-bottom: 14px;
 }
 
-.synth-sound {
-    padding: 8px 16px;
+/* synth 1 · synth 2 · both (full-window page only) */
+.synth-views {
+    display: flex;
+    gap: 14px;
+}
+
+.synth-views[hidden] {
+    display: none;
+}
+
+.synth-views button {
+    padding: 0 0 1px;
     border: 0;
-    border-radius: 999px;
-    background: #222;
-    color: #fafaf8;
+    border-bottom: 1px solid transparent;
+    background: none;
+    color: #999;
     font: 13px Arial, Helvetica, sans-serif;
     white-space: nowrap;
     cursor: pointer;
 }
 
-.synth-sound:hover {
-    background: #000;
+.synth-views button:hover {
+    color: #222;
+}
+
+.synth-views button[aria-pressed="true"] {
+    border-bottom-color: #222;
+    color: #222;
 }
 
 .synth-hint {
@@ -943,6 +980,26 @@ a {
     opacity: 0.6;
 }
 
+/* patch: <name> ›  (steps through the preset patches) */
+.synth-patch {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #888;
+    font: 13px Arial, Helvetica, sans-serif;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.synth-patch span {
+    border-bottom: 1px solid #aaa;
+    color: #222;
+}
+
+.synth-patch:hover {
+    opacity: 0.6;
+}
+
 .synth-stage {
     position: relative;
 }
@@ -957,31 +1014,23 @@ a {
     user-select: none;
 }
 
-.synth-start {
+/* The sound switch sits on the speaker drawn under the case, and scales with the drawing */
+.synth-speaker {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    padding: 14px 24px;
+    padding: 0.6em 1.15em;
     border: 0;
     border-radius: 999px;
     background: #222;
     color: #fafaf8;
-    font: 15px Arial, Helvetica, sans-serif;
-    letter-spacing: 0.02em;
+    font: max(10px, calc(var(--unit, 1) * 13px)) Arial, Helvetica, sans-serif;
     white-space: nowrap;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
     cursor: pointer;
     transform: translate(-50%, -50%);
-    transition: transform 0.2s ease, background 0.2s ease;
+    transition: background 0.2s ease;
 }
 
-.synth-start:hover {
+.synth-speaker:hover {
     background: #000;
-    transform: translate(-50%, -50%) scale(1.06);
-}
-
-.synth-start[hidden] {
-    display: none;
 }
 
 .synth button:focus-visible {
@@ -1077,6 +1126,7 @@ a {
         grid-column: 1 / -1;
         margin-top: 12px;
     }
+
 
     /* header + footer */
 
@@ -1184,10 +1234,6 @@ a {
         padding: 24px 16px;
     }
 
-    .synth-start {
-        padding: 10px 18px;
-        font-size: 13px;
-    }
 
     /* profile */
 
@@ -1218,7 +1264,7 @@ a {
     .spoon-poster img,
     .spoon-poster-label,
     .spoon-play img,
-    .synth-start {
+    .synth-speaker {
         transition: none;
     }
 }

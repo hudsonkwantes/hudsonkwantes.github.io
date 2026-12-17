@@ -64,9 +64,14 @@
             <!-- Summary + Details -->
 
             <section class="project-intro">
-                <p class="project-summary">
-                    [ ]
-                </p>
+                <div>
+                    <p class="project-summary">
+                        What makes analog synthesizers relevant in a digital age? My Industrial Design thesis investigates the sensory qualities of musical instruments and the role they play in shaping the relationship between a musician and their instrument. Through research, participatory workshops and prototyping, I developed a framework for understanding these interactions and applied it to the design of two experimental analog synthesizers.
+                    </p>
+                    <p class="project-demo-links">
+                        <a href="synths/index.html#both" target="_blank" rel="noopener">play the synths ↗</a>
+                    </p>
+                </div>
 
                 <dl class="project-details">
                     <div>
@@ -93,7 +98,285 @@
             </section>
 
 
-            <!-- Demos: both synths, one tab each -->
+            <!-- Stages of the work: closed, each is a title and description; click anywhere on it to drop down its images and notes -->
+
+            <div class="project-stages">
+
+                <section class="stage" aria-labelledby="stage-research">
+                    <details class="stage-more">
+                        <summary>
+                            <header class="stage-header">
+                                <p class="stage-number">01</p>
+                                <h2 id="stage-research">research</h2>
+                                <div class="stage-description">
+                                    <p>
+                                        The project began with an investigation into the continued appeal of analog synthesizers. In an age where digital technology offers an extensive range of sound-making possibilities, what value remains in the physical nature of analog electronics? I approached this question by comparing acoustic, analog and digital instruments, looking at how each mediates the relationship between a player&rsquo;s actions and the resulting sound.
+                                    </p>
+                                    <span class="stage-toggle"><span class="when-closed">+ open</span><span class="when-open">– close</span></span>
+                                </div>
+                            </header>
+                        </summary>
+                        <div class="stage-rest">
+                        <img class="stage-cover" src="images/material_signal.webp" alt="Material and signal research" loading="lazy">
+                        <div class="stage-text">
+                            <h3>signal flow</h3>
+                            <p>
+                                The comparison began by tracing sound from the player&rsquo;s interaction with an instrument, through its materials and signals, to what is ultimately heard. In an acoustic instrument, sound originates from the physical vibration of materials. In an analog synthesizer, sound and its manipulation take the form of electrical signals. In a digital instrument, sound and gestures can be represented numerically and processed through software. Each technology introduces a different relationship between physical action and musical outcome.
+                            </p>
+                        </div>
+                        <img src="images/sensory_cognitive.webp" alt="Sensory and cognitive interactions" loading="lazy">
+                        <div class="stage-text">
+                            <h3>signal and symbol</h3>
+                            <p>
+                                Drawing on Thor Magnusson&rsquo;s <em>Sonic Writing</em>, I explored the distinction between manipulating physical signals and manipulating symbolic representations of them. In the framework I developed, this represents a shift in emphasis from sensory knowledge, gained through experiencing physical phenomena, towards cognitive knowledge, gained through interpreting their representations. Both forms of knowledge can coexist within an instrument, but the nature of the interaction changes as the possibilities for manipulating sound expand.
+                            </p>
+                        </div>
+                        <img src="images/finite_infinite.webp" alt="Finite and infinite interactions" loading="lazy">
+                        <div class="stage-text">
+                            <h3>finite and infinite</h3>
+                            <p>
+                                The comparison revealed two contrasting types of limitations. The gesture of playing a guitar string can be varied continuously, but the sounds it produces are constrained by the physical properties of the instrument. Digital technology opens up a much broader range of sonic possibilities, yet the gestures used to access them must be represented in a form the system can interpret. The distinction lies in where the limitations of the interaction reside.
+                            </p>
+                        </div>
+                        <img src="images/phys_virt.webp" alt="Physical and virtual interactions" loading="lazy">
+                        <div class="stage-text">
+                            <h3>room and window</h3>
+                            <p>
+                                I visualized this relationship through the metaphor of a room and a window. The room represents a bounded sonic space in which the player is free to move. The window represents a vast sonic space accessed through a more defined point of interaction.
+                            </p>
+                        </div>
+                        <div class="stage-text">
+                            <h3>what it led to</h3>
+                            <p>
+                                The initial value I identified in analog electronics was the sensory knowledge gained through interacting with technology. Rather than considering analog electronics solely as a means of producing sound, I began to understand electricity as a material that could be explored through physical interaction.
+                            </p>
+                            <p>
+                                The tool as an extension of the body; electricity at our fingertips.
+                            </p>
+                        </div>
+                        <button class="stage-less" type="button">– show less</button>
+                        </div>
+                    </details>
+                </section>
+
+                <section class="stage" aria-labelledby="stage-spoon">
+                    <details class="stage-more">
+                        <summary>
+                            <header class="stage-header">
+                                <p class="stage-number">02</p>
+                                <h2 id="stage-spoon">spoon workshop</h2>
+                                <div class="stage-description">
+                                    <p>
+                                        To investigate these ideas through practice, I asked how the experience of a musical object might change when placed in different material and technological contexts. I developed three instruments around a familiar object, the spoon, each representing a different approach to sound-making: acoustic, analog and digital.
+                                    </p>
+                                    <span class="stage-toggle"><span class="when-closed">+ open</span><span class="when-open">– close</span></span>
+                                </div>
+                            </header>
+                        </summary>
+                        <div class="stage-rest">
+                        <img class="stage-cover" src="images/spoon1.webp" alt="Spoon instrument prototype 1" loading="lazy">
+                        <div class="stage-text">
+                            <h3>spoon 1 &mdash; acoustic</h3>
+                            <p>
+                                A metal spoon fitted with a wooden handle, drawing on the use of spoons as percussion instruments in folk music. Sound is generated entirely through the player&rsquo;s interaction with the object and its surroundings.
+                            </p>
+                        </div>
+                        <img src="images/spoon2.webp" alt="Spoon instrument prototype 2" loading="lazy">
+                        <img src="images/spoon_breadboard.webp" alt="Spoon circuit breadboard" loading="lazy">
+                        <img src="images/spoon_ff.webp" alt="Spoon instrument development" loading="lazy">
+                        <div class="stage-text">
+                            <h3>spoon 2 &mdash; analog</h3>
+                            <p>
+                                Inspired by Korg Berlin&rsquo;s research into acoustic synthesis, this instrument uses an electromagnet and a piezo pickup to excite and capture the physical vibrations of the spoon. The electronics expand the sounds that can be produced from the spoon without separating its sound-making process from the physical object.
+                            </p>
+                        </div>
+                        <!-- Spoon 3: the interface image opens the playable sketch; minimize stops it -->
+                        <div class="spoon-player" id="spoon3">
+                            <button class="spoon-poster" type="button" id="spoon3-open"
+                                    aria-expanded="false" aria-controls="spoon3-panel">
+                                <img src="images/spoon3.webp"
+                                     alt="Spoon 3's original 2024 digital interface: sliders for volume, rate, delay and loop beside an image of a spoon"
+                                     loading="lazy">
+                                <span class="spoon-poster-label">▶ play spoon 3</span>
+                            </button>
+
+                            <div class="spoon-panel" id="spoon3-panel" hidden>
+                                <div class="synth-toolbar">
+                                    <span class="synth-hint">tap the spoon to play · slide to shape the sound</span>
+                                    <button class="synth-reset" type="button" id="spoon3-fullscreen">full page ↗</button>
+                                    <button class="synth-reset" type="button" id="spoon3-minimize">minimize –</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stage-text">
+                            <h3>spoon 3 &mdash; digital</h3>
+                            <p>
+                                A digital interpretation of the spoon developed in p5.js. Players manipulate a recorded spoon sound through an on-screen interface, with controls for playback rate, volume, looping and delay.
+                            </p>
+                        </div>
+                        <img src="images/workshop_setup.webp" alt="Workshop setup" loading="lazy">
+                        <div class="stage-text">
+                            <h3>the sessions</h3>
+                            <p>
+                                The workshop was divided into two stages: exploration and musical performance. Participants first spent time freely interacting with each instrument, allowing its sensory qualities to emerge through play. They were then asked to develop and perform a short improvisation conveying an emotion, bringing the musical affordances of each instrument into focus.
+                            </p>
+                            <p>
+                                The sessions concluded with interviews and reflections, supported by recordings of the interactions and performances. Three participants completed the structured workshop, while more than thirty people interacted with the instruments informally.
+                            </p>
+                        </div>
+                        <div class="audio-group" aria-label="session recordings">
+                            <div class="audio-clip" data-src="audio/spoon1-session.mp3">
+                                <button class="audio-play" type="button" aria-label="play the spoon 1 session recording">&#9654;</button>
+                                <span class="audio-label">spoon 1 &mdash; acoustic</span>
+                                <span class="audio-track"><span class="audio-progress"></span></span>
+                                <span class="audio-time">0:11</span>
+                            </div>
+                            <div class="audio-clip" data-src="audio/spoon2-session.mp3">
+                                <button class="audio-play" type="button" aria-label="play the spoon 2 session recording">&#9654;</button>
+                                <span class="audio-label">spoon 2 &mdash; analog</span>
+                                <span class="audio-track"><span class="audio-progress"></span></span>
+                                <span class="audio-time">0:20</span>
+                            </div>
+                            <div class="audio-clip" data-src="audio/spoon3-session.mp3">
+                                <button class="audio-play" type="button" aria-label="play the spoon 3 session recording">&#9654;</button>
+                                <span class="audio-label">spoon 3 &mdash; digital</span>
+                                <span class="audio-track"><span class="audio-progress"></span></span>
+                                <span class="audio-time">0:18</span>
+                            </div>
+                        </div>
+                        <img src="images/spoon_insight.webp" alt="Spoon workshop insights" loading="lazy">
+                        <div class="stage-text">
+                            <h3>findings</h3>
+                            <p>
+                                The acoustic spoon placed much of the responsibility for generating sound on the player. Participants explored their surroundings, using surfaces and objects to extend its musical possibilities. Their observations centred on what they could do with the instrument rather than what the instrument could do for them.
+                            </p>
+                            <p>
+                                The analog spoon introduced a different relationship between movement and sound. Its sensitivity and unpredictable responses encouraged participants to make small, deliberate adjustments using their fingers. The electronic system expanded the sonic possibilities of the object while keeping the interaction physical. It sustained participants&rsquo; interest during both exploration and performance.
+                            </p>
+                            <p>
+                                With the digital spoon, attention shifted from the physical characteristics of the object to the operation of the interface. Interaction was concentrated through the cursor, and visual information and numerical values took on greater importance. One participant described the computer, rather than the spoon, as the instrument itself.
+                            </p>
+                        </div>
+                        <div class="stage-text">
+                            <h3>what it changed</h3>
+                            <p>
+                                The analog spoon emerged as the preferred instrument in the workshop. However, its tactile nature alone could not explain this preference, as the acoustic spoon was equally dependent on physical interaction. The distinction lay in how the effort of producing sound was distributed between the player and the instrument.
+                            </p>
+                            <p>
+                                Where the acoustic spoon relied largely on the player, the analog spoon was able to assume some of that effort while retaining a physical and personal interaction.
+                            </p>
+                            <p>
+                                This shifted the focus of my research from the acquisition of sensory knowledge towards <strong>the sensory interactions that mediate human agency and technological capability.</strong>
+                            </p>
+                        </div>
+                        <button class="stage-less" type="button">– show less</button>
+                        </div>
+                    </details>
+                </section>
+
+                <section class="stage" aria-labelledby="stage-concept">
+                    <details class="stage-more">
+                        <summary>
+                            <header class="stage-header">
+                                <p class="stage-number">03</p>
+                                <h2 id="stage-concept">conceptualization</h2>
+                                <div class="stage-description">
+                                    <p>
+                                        The spoon workshop offered a new way to understand the value of analog synthesizers. Rather than focusing on the technology alone, I began investigating the interactions through which musicians engage with it, and how those interactions might be reconsidered within the largely standardized interfaces of analog synthesizers.
+                                    </p>
+                                    <span class="stage-toggle"><span class="when-closed">+ open</span><span class="when-open">– close</span></span>
+                                </div>
+                            </header>
+                        </summary>
+                        <div class="stage-rest">
+                        <img class="stage-cover" src="images/sensory_bal.webp" alt="Whiteboard mapping the balance between human agency and technological capability, with sensory interactions in the middle" loading="lazy">
+                        <div class="stage-text">
+                            <h3>a balance</h3>
+                            <p>
+                                The workshop suggested that the relationship between a musician and an instrument is shaped by the effort required from the player and the possibilities afforded by the technology. On a synthesizer, the physical interface and the feedback it provides play an important role in mediating this relationship.
+                            </p>
+                        </div>
+                        <img src="images/sen_comp.webp" alt="Table of sensory interactions: physical touch (objects and their character) and feedback systems (visual and audible)" loading="lazy">
+                        <div class="stage-text">
+                            <h3>sensory interactions</h3>
+                            <p>
+                                I separated the sensory interactions of a synthesizer into two categories: physical touch and feedback systems. Physical touch encompasses the objects we handle, such as knobs, sliders, switches and patch cables, as well as their form, resistance, sensitivity and the gestures they invite. Feedback encompasses the visual and audible information we receive in response to these interactions.
+                            </p>
+                            <p>
+                                Together, these qualities form the sensory composition of an instrument and influence how a player learns, navigates and expresses themselves through it.
+                            </p>
+                        </div>
+                        <img src="images/standardization.webp" alt="Cardboard mock-up of a standard synthesizer layout: labelled oscillator, filter and sequencer sections" loading="lazy">
+                        <div class="stage-text">
+                            <h3>the standard</h3>
+                            <p>
+                                Many of the interface conventions found in analog synthesizers today can be traced to early electronic music systems. Synthesis was organized into separate electronic functions, and the development of instruments by Moog and Buchla in the 1960s helped establish many of the physical controls and organizational conventions still in use today (Jense &amp; Eggen, <em>Awakening the Synthesizer Knob</em>, 2015).
+                            </p>
+                            <p>
+                                The labelled knob, the arrangement of functions into distinct sections and the visual hierarchy of the control panel have become familiar features of the synthesizer. While these conventions are valuable, they also offer an opportunity to explore alternative forms of interaction with the same underlying technology.
+                            </p>
+                        </div>
+                        <img src="images/agency_axis.webp" alt="The spoon workshop graph of human agency against technological capability, with the analog column highlighted" loading="lazy">
+                        <div class="stage-text">
+                            <h3>the other axis</h3>
+                            <p>
+                                Much of the development of synthesizers has focused on expanding their technological capabilities. My research proposed another avenue for innovation: reconsidering the sensory interactions through which those capabilities are accessed. Instead of introducing new synthesis technology, I wanted to explore how changes to the interface could reshape the agency of the player.
+                            </p>
+                            <p>
+                                <strong>How might we diversify and disrupt the standardization of analog synthesizers through sensory mediation, in a time of popular resurgence?</strong>
+                            </p>
+                        </div>
+                        <img src="images/contemp_core_proto.webp" alt="Cardboard mock-up with the same controls placed freely on coloured dots, without labels or sections" loading="lazy">
+                        <div class="stage-text">
+                            <h3>the concept</h3>
+                            <p>
+                                The initial concept explored the visual feedback systems of a conventional synthesizer. Familiar synthesis functions were retained, but the labelled sections and conventional arrangement of controls were removed. Colour and placement became alternative ways of composing the interface.
+                            </p>
+                            <p>
+                                By changing the visual information available to the player, the concept encouraged a more exploratory relationship with the instrument, where connections between gesture and sound could be discovered through interaction. The aim was to reconsider the relationship between usability, agency and musical expression.
+                            </p>
+                            <p>
+                                Expression is interaction.
+                            </p>
+                        </div>
+                        <button class="stage-less" type="button">– show less</button>
+                        </div>
+                    </details>
+                </section>
+
+                <section class="stage" aria-labelledby="stage-dev">
+                    <details class="stage-more">
+                        <summary>
+                            <header class="stage-header">
+                                <p class="stage-number">04</p>
+                                <h2 id="stage-dev">product development</h2>
+                                <div class="stage-description">
+                                    <p>
+                                        [ ]
+                                    </p>
+                                    <span class="stage-toggle"><span class="when-closed">+ open</span><span class="when-open">– close</span></span>
+                                </div>
+                            </header>
+                        </summary>
+                        <div class="stage-rest">
+                        <img class="stage-cover" src="images/proto1.webp" alt="Prototype development" loading="lazy">
+                        <img src="images/popstick_proto.webp" alt="Experimental prototype" loading="lazy">
+                        <img src="images/guts.webp" alt="Internal electronics" loading="lazy">
+                        <img src="images/gate3.webp" alt="Gate circuit" loading="lazy">
+                        <img src="images/lpf.webp" alt="Low-pass filter circuit" loading="lazy">
+                        <img src="images/schematic_dev.webp" alt="Schematic development" loading="lazy">
+                        <img src="images/synth1_steel.webp" alt="Synthesizer construction" loading="lazy">
+                        <img src="images/bed.webp" alt="Instrument installation" loading="lazy">
+                        <img src="images/circles.webp" alt="Instrument interface" loading="lazy">
+                        <img src="images/performance.webp" alt="Instrument performance" loading="lazy">
+                        <button class="stage-less" type="button">– show less</button>
+                        </div>
+                    </details>
+                </section>
+            </div>
+
+
+            <!-- Demos: both synths, one tab each (also linked from the summary up top) -->
 
             <section class="project-demo" aria-label="interactive demos">
                 <div class="demo-tabs" role="tablist">
@@ -105,7 +388,7 @@
 
                 <div class="demo-panel" role="tabpanel" id="demo-panel-1" aria-labelledby="demo-tab-1">
                     <iframe class="demo-frame synth-frame"
-                            src="synth_embed/index.html"
+                            src="synths/index.html#synth1"
                             title="Interactive synth 1: wooden-block knobs, oscillators, filter and mixers"
                             allow="fullscreen"
                             allowfullscreen
@@ -114,7 +397,7 @@
 
                 <div class="demo-panel" role="tabpanel" id="demo-panel-2" aria-labelledby="demo-tab-2" hidden>
                     <iframe class="demo-frame synth-frame"
-                            src="synth2_embed/index.html"
+                            src="synths/index.html#synth2"
                             title="Interactive synth 2: wooden discs controlling an FM voice, a looping envelope and a VCA"
                             allow="fullscreen"
                             allowfullscreen
@@ -177,276 +460,6 @@
                     }
                 })();
             </script>
-
-
-            <!-- Stages of the work: one cover image each; click it to drop down the rest -->
-
-            <div class="project-stages">
-
-                <section class="stage" aria-labelledby="stage-research">
-                    <header class="stage-header">
-                        <p class="stage-number">01</p>
-                        <h2 id="stage-research">research</h2>
-                        <div class="stage-description">
-                            <p>
-                                A computer can produce almost any sound imaginable, yet musicians keep returning to acoustic and analog instruments. Why? The research broke musical technologies down by how they carry sound, from the player&rsquo;s hands to the listener&rsquo;s ear, and traced a shift from signal to symbol: as instruments move from acoustic to analog to digital, what they can do grows, but what the player can feel shrinks.
-                            </p>
-                        </div>
-                    </header>
-
-
-                    <details class="stage-more">
-                        <summary>
-                            <img class="stage-cover" src="images/material_signal.webp" alt="Material and signal research" loading="lazy">
-                            <span class="stage-toggle">+ 3 more</span>
-                        </summary>
-                        <div class="stage-rest">
-                        <div class="stage-text">
-                            <h3>signal flow</h3>
-                            <p>
-                                Every instrument passes through the same four stages: a player, a material, a signal, and the sound that returns. In a lute, strings and wood vibrate the air directly. In a synthesizer, the material is electronic hardware and the signal is voltage. In software, the material is code and the signal is binary &mdash; the player&rsquo;s gestures have to be mapped and converted before any sound comes back.
-                            </p>
-                        </div>
-                        <img src="images/sensory_cognitive.webp" alt="Sensory and cognitive interactions" loading="lazy">
-                        <div class="stage-text">
-                            <h3>signal and symbol</h3>
-                            <p>
-                                Lined up, the three technologies form a spectrum. Acoustic and analog instruments carry a direct signal: you learn them through your senses and your body. Digital instruments carry an abstracted, symbolic one: you learn them through thought and interpretation. Following Thor Magnusson&rsquo;s <em>Sonic Writing</em>, musical possibility grows from left to right, while sensory knowledge shrinks.
-                            </p>
-                        </div>
-                        <img src="images/finite_infinite.webp" alt="Finite and infinite interactions" loading="lazy">
-                        <div class="stage-text">
-                            <h3>finite and infinite</h3>
-                            <p>
-                                The two ends trade limits. A guitar string can never be strummed exactly the same way twice, so its interactions are infinite, but its sound is bounded by its materials. A digital instrument is the reverse: code puts no theoretical limit on sound, but every interaction has to be measurable for the computer, so the ways in are finite.
-                            </p>
-                        </div>
-                        <img src="images/phys_virt.webp" alt="Physical and virtual interactions" loading="lazy">
-                        <div class="stage-text">
-                            <h3>room and window</h3>
-                            <p>
-                                Two images capture the difference. A physical instrument is a room: you can&rsquo;t leave it, but you can move to any point inside it. A digital instrument is a window: you can see infinitely far, but you can&rsquo;t step through.
-                            </p>
-                        </div>
-                        <div class="stage-text">
-                            <h3>what it led to</h3>
-                            <p>
-                                Instead of seeing technology solely as a means to an end, the nature of analog electronics is valuable for the knowledge they impart through direct physical interactions.
-                            </p>
-                            <p>
-                                The tool as an extension of the body; electricity at our fingertips.
-                            </p>
-                        </div>
-                        <button class="stage-less" type="button">– show less</button>
-                        </div>
-                    </details>
-                </section>
-
-                <section class="stage" aria-labelledby="stage-spoon">
-                    <header class="stage-header">
-                        <p class="stage-number">02</p>
-                        <h2 id="stage-spoon">spoon workshop</h2>
-                        <div class="stage-description">
-                            <p>
-                                To test this, the question became practical: how does a musical object shape someone&rsquo;s experience when it&rsquo;s placed in different material and technological contexts? The object was a spoon, built three ways.
-                            </p>
-                        </div>
-                    </header>
-
-
-                    <details class="stage-more">
-                        <summary>
-                            <img class="stage-cover" src="images/spoon1.webp" alt="Spoon instrument prototype 1" loading="lazy">
-                            <span class="stage-toggle">+ 6 more</span>
-                        </summary>
-                        <div class="stage-rest">
-                        <div class="stage-text">
-                            <h3>spoon 1 &mdash; acoustic</h3>
-                            <p>
-                                A spoon fitted with a wooden handle: the most primitive kind of instrument, rooted in folk music practice.
-                            </p>
-                        </div>
-                        <img src="images/spoon2.webp" alt="Spoon instrument prototype 2" loading="lazy">
-                        <img src="images/spoon_breadboard.webp" alt="Spoon circuit breadboard" loading="lazy">
-                        <img src="images/spoon_ff.webp" alt="Spoon instrument development" loading="lazy">
-                        <div class="stage-text">
-                            <h3>spoon 2 &mdash; analog</h3>
-                            <p>
-                                An electromagnet and a piezo microphone turn the spoon&rsquo;s tiny vibrations into sound. Inspired by Korg Berlin&rsquo;s acoustic-synthesis instruments.
-                            </p>
-                        </div>
-                        <!-- Spoon 3: the interface image opens the playable sketch; minimize stops it -->
-                        <div class="spoon-player" id="spoon3">
-                            <button class="spoon-poster" type="button" id="spoon3-open"
-                                    aria-expanded="false" aria-controls="spoon3-panel">
-                                <img src="images/spoon3.webp"
-                                     alt="Spoon 3's original 2024 digital interface: sliders for volume, rate, delay and loop beside an image of a spoon"
-                                     loading="lazy">
-                                <span class="spoon-poster-label">▶ play spoon 3</span>
-                            </button>
-
-                            <div class="spoon-panel" id="spoon3-panel" hidden>
-                                <div class="synth-toolbar">
-                                    <span class="synth-hint">tap the spoon to play · slide to shape the sound</span>
-                                    <a class="synth-reset" href="spoon3_interaction/index.html" target="_blank" rel="noopener">original 2024 version ↗</a>
-                                    <button class="synth-reset" type="button" id="spoon3-fullscreen">full page ↗</button>
-                                    <button class="synth-reset" type="button" id="spoon3-minimize">minimize –</button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="stage-text">
-                            <h3>spoon 3 &mdash; digital</h3>
-                            <p>
-                                A pre-recorded sampler, looper and delay built with p5.js and played through an on-screen interface. Try it above.
-                            </p>
-                        </div>
-                        <img src="images/workshop_setup.webp" alt="Workshop setup" loading="lazy">
-                        <div class="stage-text">
-                            <h3>the sessions</h3>
-                            <p>
-                                Each session moved from play to performance. Participants first explored the instrument freely, to draw out its sensory qualities, then prepared and performed a short improvisation conveying an emotion, to test its musical ones. A debrief and interview followed, and every interaction and sound was recorded. Three people completed the full sessions; more than thirty played with the spoons informally.
-                            </p>
-                        </div>
-                        <div class="audio-group" aria-label="session recordings">
-                            <div class="audio-clip" data-src="audio/spoon1-session.mp3">
-                                <button class="audio-play" type="button" aria-label="play the spoon 1 session recording">&#9654;</button>
-                                <span class="audio-label">spoon 1 &mdash; acoustic</span>
-                                <span class="audio-track"><span class="audio-progress"></span></span>
-                                <span class="audio-time">0:11</span>
-                            </div>
-                            <div class="audio-clip" data-src="audio/spoon2-session.mp3">
-                                <button class="audio-play" type="button" aria-label="play the spoon 2 session recording">&#9654;</button>
-                                <span class="audio-label">spoon 2 &mdash; analog</span>
-                                <span class="audio-track"><span class="audio-progress"></span></span>
-                                <span class="audio-time">0:20</span>
-                            </div>
-                            <div class="audio-clip" data-src="audio/spoon3-session.mp3">
-                                <button class="audio-play" type="button" aria-label="play the spoon 3 session recording">&#9654;</button>
-                                <span class="audio-label">spoon 3 &mdash; digital</span>
-                                <span class="audio-track"><span class="audio-progress"></span></span>
-                                <span class="audio-time">0:18</span>
-                            </div>
-                        </div>
-                        <img src="images/spoon_insight.webp" alt="Spoon workshop insights" loading="lazy">
-                        <div class="stage-text">
-                            <h3>findings</h3>
-                            <p>
-                                The acoustic spoon leaned on its surroundings &mdash; tabletops, knuckles, shirt buttons &mdash; and put the whole burden on the player. It was heavy and robust, &ldquo;frustrating in the best way&rdquo;; one participant said it &ldquo;opened my mind.&rdquo; Most found themselves starting from foundations: what can I do, rather than what can it do.
-                            </p>
-                            <p>
-                                The analog spoon turned sound into movement. Its sounds were transient and unpredictable, fingers became fine controls, and it gave back a wider range of sound than players put in. It held attention longest, in both exploration and performance.
-                            </p>
-                            <p>
-                                The digital spoon narrowed everything to a single point of control: hands became a cursor, and attention drifted to the numbers on screen. As one participant put it, &ldquo;I feel like the computer is the instrument, not the spoon.&rdquo;
-                            </p>
-                        </div>
-                        <div class="stage-text">
-                            <h3>what it changed</h3>
-                            <p>
-                                The analog spoon was the clear favourite, but touch alone didn&rsquo;t explain why: the acoustic spoon is just as tactile. The difference was how the effort was shared. The acoustic spoon relied entirely on the player; the analog spoon took on part of the work &mdash; roughly seventy to thirty, tool to body &mdash; and gave back musicality in proportion. That shifted the thesis from sensory knowledge to <strong>the sensory interactions that mediate human agency and technological capability.</strong>
-                            </p>
-                        </div>
-                        <button class="stage-less" type="button">– show less</button>
-                        </div>
-                    </details>
-                </section>
-
-                <section class="stage" aria-labelledby="stage-concept">
-                    <header class="stage-header">
-                        <p class="stage-number">03</p>
-                        <h2 id="stage-concept">conceptualization</h2>
-                        <div class="stage-description">
-                            <p>
-                                The workshop placed analog in the sweet spot between the player&rsquo;s effort and the machine&rsquo;s capability. The next question was what those interactions actually look like on an analog synthesizer &mdash; and why they have barely changed since the instrument was invented.
-                            </p>
-                        </div>
-                    </header>
-
-                    <details class="stage-more">
-                        <summary>
-                            <img class="stage-cover" src="images/sensory_bal.webp" alt="Whiteboard mapping the balance between human agency and technological capability, with sensory interactions in the middle" loading="lazy">
-                            <span class="stage-toggle">+ 4 more</span>
-                        </summary>
-                        <div class="stage-rest">
-                        <div class="stage-text">
-                            <h3>a balance</h3>
-                            <p>
-                                The workshop pointed to a balance rather than a material: the analog spoon split the work between player and tool, and players got the most back from it. On a synthesizer, that balance isn&rsquo;t set by the circuit alone. It&rsquo;s set by everything the player touches, sees and hears along the way.
-                            </p>
-                        </div>
-                        <img src="images/sen_comp.webp" alt="Table of sensory interactions: physical touch (objects and their character) and feedback systems (visual and audible)" loading="lazy">
-                        <div class="stage-text">
-                            <h3>sensory interactions</h3>
-                            <p>
-                                Those interactions sort into two families. Physical touch covers the objects you handle &mdash; knobs, sliders, switches, patch cables, touch plates &mdash; and their character: resistance, sensitivity, size, form, gesture, pressure. Feedback covers what comes back: what you see (indicators, positions, values, colours, labels, proximity) and what you hear (volume, timbre, pitch, rhythm).
-                            </p>
-                        </div>
-                        <img src="images/standardization.webp" alt="Cardboard mock-up of a standard synthesizer layout: labelled oscillator, filter and sequencer sections" loading="lazy">
-                        <div class="stage-text">
-                            <h3>the standard</h3>
-                            <p>
-                                Most of these were settled early. The scientific approach of the 1950s broke synthesis down into modules and made the knob its practical control; in the 1960s, Moog and Buchla condensed those modules into portable instruments and defined the synthesizer&rsquo;s form (Jense &amp; Eggen, <em>Awakening the Synthesizer Knob</em>, 2015).
-                            </p>
-                            <p>
-                                The sweet spot became a standard. The layout above &mdash; oscillators, filter, sequencer, every control labelled with its function &mdash; could describe almost any synth since. Valued as it is, its design and interactions haven&rsquo;t fundamentally changed, held in place by traditional technological views and constraints.
-                            </p>
-                        </div>
-                        <img src="images/agency_axis.webp" alt="The spoon workshop graph of human agency against technological capability, with the analog column highlighted" loading="lazy">
-                        <div class="stage-text">
-                            <h3>the other axis</h3>
-                            <p>
-                                On the workshop&rsquo;s graph, synthesizers have mostly been developed along one axis: technological capability, through new circuits and features. The argument of the thesis is that innovation for the analog synth lies on the other. Keep the technology analog, and redesign the interactions that shape the player&rsquo;s agency.
-                            </p>
-                            <p>
-                                <strong>How might we diversify and disrupt the standardization of analog synthesizers through sensory mediation, in a time of popular resurgence?</strong>
-                            </p>
-                        </div>
-                        <img src="images/contemp_core_proto.webp" alt="Cardboard mock-up with the same controls placed freely on coloured dots, without labels or sections" loading="lazy">
-                        <div class="stage-text">
-                            <h3>the concept</h3>
-                            <p>
-                                The concept starts with the visual feedback systems of the standard synthesizer. The same oscillators, filter and sequencer stay, but the sections, labels and grid are taken away, and the controls are placed and coloured freely. The aim is to shift the balance of agency and usability, and to challenge conventional approaches to musical expression.
-                            </p>
-                            <p>
-                                Expression is interaction.
-                            </p>
-                        </div>
-                        <button class="stage-less" type="button">– show less</button>
-                        </div>
-                    </details>
-                </section>
-
-                <section class="stage" aria-labelledby="stage-dev">
-                    <header class="stage-header">
-                        <p class="stage-number">04</p>
-                        <h2 id="stage-dev">product development</h2>
-                        <div class="stage-description">
-                            <p>
-                                [ ]
-                            </p>
-                        </div>
-                    </header>
-
-                    <details class="stage-more">
-                        <summary>
-                            <img class="stage-cover" src="images/proto1.webp" alt="Prototype development" loading="lazy">
-                            <span class="stage-toggle">+ 9 more</span>
-                        </summary>
-                        <div class="stage-rest">
-                        <img src="images/popstick_proto.webp" alt="Experimental prototype" loading="lazy">
-                        <img src="images/guts.webp" alt="Internal electronics" loading="lazy">
-                        <img src="images/gate3.webp" alt="Gate circuit" loading="lazy">
-                        <img src="images/lpf.webp" alt="Low-pass filter circuit" loading="lazy">
-                        <img src="images/schematic_dev.webp" alt="Schematic development" loading="lazy">
-                        <img src="images/synth1_steel.webp" alt="Synthesizer construction" loading="lazy">
-                        <img src="images/bed.webp" alt="Instrument installation" loading="lazy">
-                        <img src="images/circles.webp" alt="Instrument interface" loading="lazy">
-                        <img src="images/performance.webp" alt="Instrument performance" loading="lazy">
-                        <button class="stage-less" type="button">– show less</button>
-                        </div>
-                    </details>
-                </section>
-            </div>
 
 
             <!-- Promo video -->

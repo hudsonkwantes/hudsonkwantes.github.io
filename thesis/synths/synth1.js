@@ -1,4 +1,6 @@
-// Interactive web version of the wooden-block analog synth.
+// Synth 1: the wooden-block analog synth. The instrument only: its panel,
+// blocks and circuits, in its own coordinates. rack.js places it, owns the
+// canvas, cables, speaker and sound engine, and can sit it beside synth 2.
 //
 // Panel layout (traced from thesis/images/bed.png): five columns of two knobs.
 //   columns 1–2  four sawtooth drone oscillators
@@ -8,12 +10,13 @@
 // Each knob is a wooden bar on a pot shaft. Bars are longer than the gap between
 // shafts, so turning one can push its neighbours, and that changes their values too.
 
-(() => {
+(window.SYNTH_INSTRUMENTS = window.SYNTH_INSTRUMENTS || {}).synth1 = (kit) => {
     'use strict';
 
+    const { g, circle, roundRect, drawFrame, drawJacks, LINE_FAINT, LINE_DARK, FONT } = kit;
+
     // ------------------------------------------------------------------
-    // Geometry, to scale with the real instrument (60 panel units = 1 inch;
-    // the canvas scales to fit)
+    // Geometry, to scale with the real instrument (60 panel units = 1 inch)
     // ------------------------------------------------------------------
 
     const IN = 60;                  // panel units per inch
@@ -32,16 +35,9 @@
     const CASE_H = RAIL * 2 + PANEL_H;
     const PX = CASE_X + CHEEK;      // panel origin
     const PY = CASE_Y + RAIL;
-
-    const SPK_X = CASE_X + CASE_W + 32;   // speaker box, beside the case
-    const SPK_W = 100;
-    const SPK_Y = PY + 24;
-    const SPK_H = 130;
-
-    // Everything else (including the canvas's aspect ratio) follows from these
-    const W = SPK_X + SPK_W + M;
+    const W = CASE_W + M * 2;       // this instrument's drawing box
     const H = CASE_H + M * 2;
-    document.documentElement.style.setProperty('--synth-ratio', String(W / H));
+    const CASE = { CASE_X, CASE_Y, CASE_W, CASE_H, CHEEK, RAIL, PX, PY, PANEL_W, PANEL_H };
 
     const BAR_HALF_LEN = (60 * MM) / 2;   // block: 60 mm × 13 mm
     const BAR_HALF_WID = (13 * MM) / 2;
@@ -96,7 +92,6 @@
         { id: 'mix2.out', type: 'out', label: 'out', ...at(COL[4], BOTTOM) },        // mixer 2 is flipped:
         { id: 'mix2.in1', type: 'in', label: 'in 1', ...at(COL[4] + 30, TOP) },     // inputs on top,
         { id: 'mix2.in2', type: 'in', label: 'in 2', ...at(COL[4] - 30, TOP) },     // output on the bottom
-        { id: 'speaker', type: 'in', label: '', x: SPK_X + SPK_W / 2, y: SPK_Y + SPK_H - 32 },
     ];
 
     const GROUPS = [
@@ -106,6 +101,7 @@
         { label: 'mixer 2', x: PX + COL[4] },
     ];
 
+    // 'speaker' is the rack's speaker input for this instrument
     const DEFAULT_CABLES = [
         ['osc1.out', 'mix1.in1'],
         ['osc2.out', 'mix1.in2'],
@@ -115,29 +111,17 @@
         ['mix2.out', 'speaker'],
     ];
 
-    const CABLE_COLOURS = ['#222'];    // all patch cables are black
-
-    const jackById = Object.fromEntries(JACKS.map((j) => [j.id, j]));
-    const knobById = Object.fromEntries(KNOBS.map((k) => [k.id, k]));
-
     // ------------------------------------------------------------------
     // State
     // ------------------------------------------------------------------
 
-    let cables = [];            // { from: outJackId, to: inJackId, colour }
-    let colourIndex = 0;
-
-    function resetState() {
+    function reset() {
         KNOBS.forEach((k) => {
             k.angle = k.angle0;
             mountBlock(k);
             k.movedAt = -Infinity;
         });
-        cables.slice().forEach(removeCable);
-        colourIndex = 0;
-        DEFAULT_CABLES.forEach(([a, b]) => addCable(a, b));
         KNOBS.forEach(sendKnob);
-        dirty = true;
     }
 
     // Printed dial: 300° of travel with the gap at the bottom, starting at
@@ -274,55 +258,31 @@
     }
 
     // ------------------------------------------------------------------
-    // Audio
+    // Audio (the rack supplies the shared AudioContext)
     // ------------------------------------------------------------------
 
-    let ctx = null;
-    let master = null;
-    const outNode = {};     // jack id → AudioNode (source)
-    const inNode = {};      // jack id → AudioNode (destination)
     const param = {};       // knob id → function(value)
-    let soundOn = false;
-    let visible = true;
 
-    const MASTER_LEVEL = 0.5;
+    function sendKnob(k) {
+        if (param[k.id]) param[k.id](valueOf(k));
+    }
 
-    function saturator(drive) {
-        const shaper = ctx.createWaveShaper();
-        const n = 2048;
-        const curve = new Float32Array(n);
-        for (let i = 0; i < n; i++) {
-            const x = (i / (n - 1)) * 2 - 1;
-            curve[i] = Math.tanh(x * drive) / Math.tanh(drive);
+    function build({ ctx, inputJack, smooth }) {
+        const outNode = {};
+        const inNode = {};
+
+        function saturator(drive) {
+            const shaper = ctx.createWaveShaper();
+            const n = 2048;
+            const curve = new Float32Array(n);
+            for (let i = 0; i < n; i++) {
+                const x = (i / (n - 1)) * 2 - 1;
+                curve[i] = Math.tanh(x * drive) / Math.tanh(drive);
+            }
+            shaper.curve = curve;
+            shaper.oversample = '2x';
+            return shaper;
         }
-        shaper.curve = curve;
-        shaper.oversample = '2x';
-        return shaper;
-    }
-
-    // Each input passes through a tiny delay so feedback patches (e.g. a mixer
-    // into itself) work like they would on the hardware instead of going silent.
-    function inputJack() {
-        const d = ctx.createDelay(0.05);
-        d.delayTime.value = 0;
-        return d;
-    }
-
-    function buildAudio() {
-        ctx = new (window.AudioContext || window.webkitAudioContext)();
-
-        const limiter = ctx.createDynamicsCompressor();
-        limiter.threshold.value = -10;
-        limiter.knee.value = 6;
-        limiter.ratio.value = 16;
-        limiter.attack.value = 0.003;
-        limiter.release.value = 0.2;
-
-        master = ctx.createGain();
-        master.gain.value = 0;
-        master.connect(limiter).connect(ctx.destination);
-
-        const smooth = (p, value) => p.setTargetAtTime(value, ctx.currentTime, 0.02);
 
         // Oscillators: sawtooth drones with slow analog-style drift
         ['osc1', 'osc2', 'osc3', 'osc4'].forEach((id) => {
@@ -377,157 +337,16 @@
             outNode[`${id}.out`] = out;
         });
 
-        // Speaker
-        inNode.speaker = master;
-
         KNOBS.forEach(sendKnob);
-        cables.forEach(connectCable);
-    }
-
-    function sendKnob(k) {
-        if (ctx && param[k.id]) param[k.id](valueOf(k));
-    }
-
-    function connectCable(c) {
-        if (ctx) outNode[c.from].connect(inNode[c.to]);
-    }
-
-    function disconnectCable(c) {
-        if (!ctx) return;
-        try { outNode[c.from].disconnect(inNode[c.to]); } catch (e) { /* already disconnected */ }
-    }
-
-    function applyMaster() {
-        if (!ctx) return;
-        const on = soundOn && visible;
-        if (on && ctx.state !== 'running') ctx.resume();
-        master.gain.setTargetAtTime(on ? MASTER_LEVEL : 0, ctx.currentTime, 0.06);
-        if (!on) {
-            setTimeout(() => {
-                if (!(soundOn && visible) && ctx.state === 'running') ctx.suspend();
-            }, 400);
-        }
-    }
-
-    function setSound(on) {
-        if (on && !ctx) buildAudio();
-        soundOn = on;
-        applyMaster();
-        soundButton.textContent = on ? '■ sound off' : '▶ sound on';
-        soundButton.setAttribute('aria-pressed', String(on));
-        startButton.hidden = true;
+        return { outNode, inNode };
     }
 
     // ------------------------------------------------------------------
-    // Cables
+    // Drawing (wireframe style: no fills, no texture, just lines)
     // ------------------------------------------------------------------
-
-    const cableAt = (jackId) => cables.find((c) => c.from === jackId || c.to === jackId);
-
-    function addCable(a, b) {
-        const ja = jackById[a];
-        const jb = jackById[b];
-        if (!ja || !jb || ja.type === jb.type || cableAt(a) || cableAt(b)) return false;
-        const c = {
-            from: ja.type === 'out' ? a : b,
-            to: ja.type === 'out' ? b : a,
-            colour: CABLE_COLOURS[colourIndex++ % CABLE_COLOURS.length],
-        };
-        cables.push(c);
-        connectCable(c);
-        dirty = true;
-        return true;
-    }
-
-    function removeCable(c) {
-        cables = cables.filter((x) => x !== c);
-        disconnectCable(c);
-        dirty = true;
-    }
-
-    // ------------------------------------------------------------------
-    // Drawing
-    // ------------------------------------------------------------------
-
-    const canvas = document.getElementById('synth');
-    const g = canvas.getContext('2d');
-    let dirty = true;
-    let drag = null;    // { kind: 'knob', knob, lastAngle, target } | { kind: 'cable', anchor, colour, x, y }
-    let hover = null;   // knob under the pointer (for readout)
-
-    function resize() {
-        const dpr = window.devicePixelRatio || 1;
-        const w = canvas.clientWidth;
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round((w * H / W) * dpr);
-        dirty = true;
-    }
-
-    function roundRect(x, y, w, h, r) {
-        g.beginPath();
-        g.moveTo(x + r, y);
-        g.arcTo(x + w, y, x + w, y + h, r);
-        g.arcTo(x + w, y + h, x, y + h, r);
-        g.arcTo(x, y + h, x, y, r);
-        g.arcTo(x, y, x + w, y, r);
-        g.closePath();
-    }
-
-    // Wireframe style: no fills, no texture, just lines
-    const LINE_FAINT = '#ccc';      // screws, speaker grille
-    const LINE_MID = '#999';        // jacks, speaker
-    const LINE_DARK = '#222';       // frame, blocks
-    const FRAME_OUTER = 2;          // line weights for the frame
-    const FRAME_INNER = 1.2;
-    const FONT = 'Arial, Helvetica, sans-serif';
-
-    function circle(x, y, r) {
-        g.beginPath();
-        g.arc(x, y, r, 0, Math.PI * 2);
-    }
-
-    function hairRect(x, y, w, h) {
-        g.strokeRect(Math.round(x) + 0.5, Math.round(y) + 0.5, Math.round(w) - 1, Math.round(h) - 1);
-    }
-
-    // Light crosshatch across the wooden frame pieces, like a section drawing
-    const HATCH_GAP = 7;            // spacing between hatch lines, in panel units
-
-    function hatch(x, y, w, h) {
-        g.save();
-        g.beginPath();
-        g.rect(x, y, w, h);
-        g.clip();
-        g.strokeStyle = '#d6d6d6';
-        g.lineWidth = 0.75;
-        g.beginPath();
-        for (let d = -h; d < w + h; d += HATCH_GAP) {
-            g.moveTo(x + d, y);
-            g.lineTo(x + d + h, y + h);     // one diagonal…
-            g.moveTo(x + d + h, y);
-            g.lineTo(x + d, y + h);         // …and the other
-        }
-        g.stroke();
-        g.restore();
-    }
 
     function drawCase() {
-        // Crosshatch the rails and cheeks
-        hatch(CASE_X, CASE_Y, CASE_W, RAIL);
-        hatch(CASE_X, PY + PANEL_H, CASE_W, RAIL);
-        hatch(CASE_X, PY, CHEEK, PANEL_H);
-        hatch(PX + PANEL_W, PY, CHEEK, PANEL_H);
-
-        // Frame: 0.25" rails run the full width along the top and bottom,
-        // sitting on top of the side cheeks; then a bold outline around the case
-        g.strokeStyle = LINE_DARK;
-        g.lineWidth = FRAME_INNER;
-        g.strokeRect(CASE_X, CASE_Y, CASE_W, RAIL);
-        g.strokeRect(CASE_X, PY + PANEL_H, CASE_W, RAIL);
-        g.strokeRect(CASE_X, PY, CHEEK, PANEL_H);
-        g.strokeRect(PX + PANEL_W, PY, CHEEK, PANEL_H);
-        g.lineWidth = FRAME_OUTER;
-        g.strokeRect(CASE_X, CASE_Y, CASE_W, CASE_H);
+        drawFrame(CASE);
 
         // Screws
         g.lineWidth = 1;
@@ -537,24 +356,12 @@
             g.stroke();
         });
 
-        // Speaker box
-        g.strokeStyle = LINE_MID;
-        hairRect(SPK_X, SPK_Y, SPK_W, SPK_H);
-        g.strokeStyle = LINE_FAINT;
-        for (let r = 0; r < 3; r++) {
-            for (let c = 0; c < 5; c++) {
-                circle(SPK_X + 20 + c * 15, SPK_Y + 42 + r * 12, 2);
-                g.stroke();
-            }
-        }
-
         // Labels
         g.fillStyle = '#888';
         g.font = `14px ${FONT}`;
         g.textAlign = 'center';
         g.textBaseline = 'middle';
         GROUPS.forEach((grp) => g.fillText(grp.label, grp.x, PY + 24));
-        g.fillText('speaker', SPK_X + SPK_W / 2, SPK_Y + 20);
 
         g.font = `11px ${FONT}`;
         g.fillStyle = '#aaa';
@@ -585,23 +392,11 @@
         });
     }
 
-    function drawJacks() {
-        g.strokeStyle = LINE_MID;
-        g.lineWidth = 1;
-        JACKS.forEach((j) => {
-            circle(j.x, j.y, 11);
-            g.stroke();
-            circle(j.x, j.y, 4.5);
-            g.stroke();
-        });
-    }
-
     const BLOCK_FILL = '#ecebe8';     // light grey blocks
 
-    function drawBar(k) {
+    function drawBar(k, held) {
         const L = BAR_HALF_LEN;
         const Wd = BAR_HALF_WID;
-        const held = drag && drag.knob === k;
 
         g.save();
         g.translate(k.x, k.y);
@@ -624,47 +419,6 @@
         g.stroke();
 
         g.restore();
-    }
-
-    function cablePath(x1, y1, x2, y2) {
-        const dist = Math.hypot(x2 - x1, y2 - y1);
-        const sag = 30 + dist * 0.22;
-        g.beginPath();
-        g.moveTo(x1, y1);
-        g.bezierCurveTo(x1, Math.min(y1 + sag, H - 8), x2, Math.min(y2 + sag, H - 8), x2, y2);
-    }
-
-    // Black and white patch cables (white ones get a grey edge so they show)
-    const CABLE_ALPHA = 0.55;
-
-    function drawCable(x1, y1, x2, y2, colour) {
-        const light = colour !== '#222';
-        g.lineCap = 'round';
-        g.globalAlpha = CABLE_ALPHA;        // see-through, so the panel shows past them
-
-        if (light) {
-            cablePath(x1, y1, x2, y2);
-            g.strokeStyle = '#bbb';
-            g.lineWidth = 6;
-            g.stroke();
-        }
-        cablePath(x1, y1, x2, y2);
-        g.strokeStyle = light ? '#fff' : '#222';
-        g.lineWidth = light ? 4 : 5;
-        g.stroke();
-
-        // Plugs
-        [[x1, y1], [x2, y2]].forEach(([x, y]) => {
-            circle(x, y, 9);
-            g.fillStyle = light ? '#fff' : '#222';
-            g.fill();
-            if (light) {                    // black plugs need no outline (it would double up)
-                g.strokeStyle = '#bbb';
-                g.lineWidth = 1.5;
-                g.stroke();
-            }
-        });
-        g.globalAlpha = 1;
     }
 
     // Printed panel labels with live values: above the dial on the top row,
@@ -693,68 +447,29 @@
     }
 
     const READOUT_MS = 1200;
+    let hover = null;   // knob under the mouse (for readout)
 
-    function draw() {
-        const s = canvas.width / W;
-        g.setTransform(s, 0, 0, s, 0, 0);
-        g.clearRect(0, 0, W, H);
-
+    // Draws the instrument; returns true while a readout is still fading
+    function draw(now, held) {
         drawCase();
         drawDials();
-        drawJacks();
-        KNOBS.forEach(drawBar);
+        drawJacks(JACKS);
+        KNOBS.forEach((k) => drawBar(k, k === held));
 
         // Labels: a value counts as active while held, hovered, or just pushed
-        const now = performance.now();
         let animating = false;
         KNOBS.forEach((k) => {
             const recent = now - k.movedAt < READOUT_MS;
             if (recent) animating = true;
-            drawLabel(k, (drag && drag.knob === k) || hover === k || recent);
+            drawLabel(k, k === held || hover === k || recent);
         });
-
-        cables.forEach((c) => {
-            const a = jackById[c.from];
-            const b = jackById[c.to];
-            drawCable(a.x, a.y, b.x, b.y, c.colour);
-        });
-        if (drag && drag.kind === 'cable') {
-            drawCable(drag.anchor.x, drag.anchor.y, drag.x, drag.y, drag.colour);
-        }
-
         return animating;
     }
 
-    function loop() {
-        if (dirty) {
-            dirty = draw();
-        }
-        requestAnimationFrame(loop);
-    }
-
     // ------------------------------------------------------------------
-    // Pointer input
+    // Pointer input (points are in this instrument's coordinates; p.unit is
+    // panel units per CSS pixel)
     // ------------------------------------------------------------------
-
-    function toPanel(e) {
-        const r = canvas.getBoundingClientRect();
-        return {
-            x: ((e.clientX - r.left) * W) / r.width,
-            y: ((e.clientY - r.top) * H) / r.height,
-            unit: W / r.width,      // panel units per CSS pixel
-        };
-    }
-
-    function jackAt(p) {
-        const radius = Math.max(18, 16 * p.unit);
-        let best = null;
-        let bestD = radius;
-        JACKS.forEach((j) => {
-            const d = Math.hypot(p.x - j.x, p.y - j.y);
-            if (d < bestD) { best = j; bestD = d; }
-        });
-        return best;
-    }
 
     function knobAt(p) {
         const slop = Math.max(0, 8 * p.unit - BAR_HALF_WID);
@@ -772,129 +487,38 @@
 
     const angleTo = (k, p) => Math.atan2(p.y - k.y, p.x - k.x);
 
-    canvas.addEventListener('pointerdown', (e) => {
-        const p = toPanel(e);
-        const jack = jackAt(p);
+    const grab = (k, p) => ({ lastAngle: angleTo(k, p), target: k.angle });
 
-        if (jack) {
-            const existing = cableAt(jack.id);
-            if (existing) {
-                // Pick up this end of the cable
-                const otherId = existing.from === jack.id ? existing.to : existing.from;
-                removeCable(existing);
-                drag = { kind: 'cable', anchor: jackById[otherId], colour: existing.colour, x: p.x, y: p.y };
-            } else {
-                drag = { kind: 'cable', anchor: jack, colour: CABLE_COLOURS[colourIndex % CABLE_COLOURS.length], x: p.x, y: p.y };
-            }
-        } else {
-            const k = knobAt(p);
-            if (!k) return;
-            drag = { kind: 'knob', knob: k, lastAngle: angleTo(k, p), target: k.angle };
-            canvas.style.cursor = 'grabbing';
+    function turn(k, st, p) {
+        const a = angleTo(k, p);
+        let delta = a - st.lastAngle;
+        if (delta > Math.PI) delta -= Math.PI * 2;
+        if (delta < -Math.PI) delta += Math.PI * 2;
+        st.lastAngle = a;
+        st.target = Math.max(k.min, Math.min(k.max, st.target + delta));
+
+        if (!turnToward(k, st.target)) {
+            st.target = k.angle;   // jammed: stop here so reversing works at once
         }
-
-        canvas.setPointerCapture(e.pointerId);
-        e.preventDefault();
-        dirty = true;
-    });
-
-    canvas.addEventListener('pointermove', (e) => {
-        const p = toPanel(e);
-
-        if (!drag) {
-            const k = jackAt(p) ? null : knobAt(p);
-            canvas.style.cursor = jackAt(p) ? 'pointer' : k ? 'grab' : 'default';
-            if (k !== hover && e.pointerType === 'mouse') {
-                hover = k;
-                dirty = true;
-            }
-            return;
-        }
-
-        if (drag.kind === 'knob') {
-            const k = drag.knob;
-            const a = angleTo(k, p);
-            let delta = a - drag.lastAngle;
-            if (delta > Math.PI) delta -= Math.PI * 2;
-            if (delta < -Math.PI) delta += Math.PI * 2;
-            drag.lastAngle = a;
-            drag.target = Math.max(k.min, Math.min(k.max, drag.target + delta));
-
-            if (!turnToward(k, drag.target)) {
-                drag.target = k.angle;   // jammed: stop here so reversing works at once
-            }
-            k.movedAt = performance.now();
-        } else {
-            drag.x = p.x;
-            drag.y = p.y;
-        }
-        dirty = true;
-    });
-
-    function endDrag(e) {
-        if (!drag) return;
-        if (drag.kind === 'cable') {
-            const target = jackAt(toPanel(e));
-            if (target && target !== drag.anchor) addCable(drag.anchor.id, target.id);
-            else colourIndex++;   // dropped: cable removed, next one gets a fresh colour
-        }
-        drag = null;
-        canvas.style.cursor = 'default';
-        dirty = true;
+        k.movedAt = performance.now();
     }
 
-    canvas.addEventListener('pointerup', endDrag);
-    canvas.addEventListener('pointercancel', endDrag);
-    canvas.addEventListener('pointerleave', () => {
-        if (hover) { hover = null; dirty = true; }
-    });
+    function release() {}
 
-    // ------------------------------------------------------------------
-    // Toolbar, embedding
-    // ------------------------------------------------------------------
-
-    const soundButton = document.getElementById('sound');
-    const startButton = document.getElementById('start');
-
-    soundButton.addEventListener('click', () => setSound(!soundOn));
-    startButton.addEventListener('click', () => setSound(true));
-    document.getElementById('reset').addEventListener('click', resetState);
-
-    // "full page": open the demo on its own page in a new tab, silencing it here first.
-    // (On its own page the button has nothing to do, so it's hidden.)
-    const fsButton = document.getElementById('fullscreen');
-    if (window.parent === window) fsButton.hidden = true;
-    fsButton.addEventListener('click', () => {
-        if (soundOn) setSound(false);
-        window.open(window.location.href, '_blank');
-    });
-
-    // The thesis page tells us when the demo scrolls out of view, so the drone
-    // doesn't follow visitors down the page.
-    window.addEventListener('message', (e) => {
-        if (e.source !== window.parent || !e.data || typeof e.data.synthVisible !== 'boolean') return;
-        visible = e.data.synthVisible;
-        applyMaster();
-    });
-
-    function reportHeight() {
-        if (window.parent === window) return;
-        const origin = window.location.origin === 'null' ? '*' : window.location.origin;
-        window.parent.postMessage({ synthHeight: Math.ceil(document.body.getBoundingClientRect().height) }, origin);
+    // Mouse hover shows a knob's value; returns true if that changed
+    function setHover(p) {
+        const k = p ? knobAt(p) : null;
+        if (k === hover) return false;
+        hover = k;
+        return true;
     }
 
-    if (window.parent === window) document.body.classList.add('synth-standalone');
-
-    new ResizeObserver(() => { resize(); reportHeight(); }).observe(document.body);
-
-    resize();
-    resetState();
-    loop();
-
-    // For testing in the console
-    window.synthDebug = {
-        KNOBS, penetration, moveKnob, turnToward, setSound, addCable, valueOf,
-        get cables() { return cables; },
-        get ctx() { return ctx; },
+    return {
+        key: 'synth1',
+        hint: 'turn the wooden blocks · drag between jacks to re-patch',
+        description: 'ten wooden blocks on knob shafts controlling four sawtooth oscillators, a resonant low-pass filter and two mixers',
+        W, H, JACKS, DEFAULT_CABLES,
+        reset, build, draw, knobAt, grab, turn, release, setHover,
+        debug: { KNOBS, penetration, moveKnob, turnToward, valueOf },
     };
-})();
+};

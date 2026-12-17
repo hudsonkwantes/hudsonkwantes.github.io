@@ -1,4 +1,4 @@
-// Spoon 3 — responsive version of ../spoon3_interaction/sketch.js for embedding.
+// Spoon 3 — responsive version of the original 2024 sketch, for embedding.
 // Same sound and controls; p5 handles audio only, and the interface is plain HTML.
 
 let spoonSound;
@@ -22,7 +22,7 @@ const controls = {
 };
 
 function preload() {
-    spoonSound = loadSound('../spoon3_interaction/spoonDrop.mp3');
+    spoonSound = loadSound('spoonDrop.mp3');
 }
 
 // Run fn once the audio engine is running. Starting the engine takes a moment,

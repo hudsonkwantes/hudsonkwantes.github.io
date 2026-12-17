@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Synths — Hudson Kwantes</title>
+
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../style.css">
+</head>
+
+<body class="synth-embed">
+
+    <div class="synth">
+
+        <div class="synth-toolbar">
+            <div class="synth-views" id="views" role="group" aria-label="show">
+                <button type="button" data-view="synth1" aria-pressed="false">synth 1</button>
+                <button type="button" data-view="synth2" aria-pressed="false">synth 2</button>
+                <button type="button" data-view="both" aria-pressed="false">both</button>
+            </div>
+            <span class="synth-hint" id="hint"></span>
+            <button class="synth-patch" type="button" id="patch" title="next patch">patch: <span id="patch-name" aria-live="polite"></span> ›</button>
+            <button class="synth-reset" type="button" id="random">random</button>
+            <button class="synth-reset" type="button" id="reset">reset</button>
+            <button class="synth-reset" type="button" id="fullscreen">full page ↗</button>
+        </div>
+
+        <div class="synth-stage">
+            <canvas id="synth" role="img" aria-label="Top-down view of the synth"></canvas>
+            <button class="synth-speaker" type="button" id="sound" aria-pressed="false">▶ sound on</button>
+        </div>
+
+    </div>
+
+    <!-- The instruments first, then the rack that holds them -->
+    <script src="synth1.js"></script>
+    <script src="synth2.js"></script>
+    <script src="rack.js"></script>
+</body>
+
+</html>
